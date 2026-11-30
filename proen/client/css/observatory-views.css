@@ -1,0 +1,1287 @@
+/* ==========================================================================
+   元素観測所 — views: planets, compounds, roadmap, archive
+   ========================================================================== */
+
+/* --- Planets ------------------------------------------------------------- */
+.planet-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.planet-card {
+  display: grid;
+  grid-template-columns: 64px 170px minmax(0, 1fr) 190px;
+  grid-template-areas: "idx orb body side";
+  gap: clamp(14px, 2.2vw, 28px);
+  align-items: center;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.18s;
+}
+
+.planet-card:nth-child(even) {
+  grid-template-columns: 64px minmax(0, 1fr) 170px 190px;
+  grid-template-areas: "idx body orb side";
+}
+
+.planet-card:hover {
+  background: rgba(237, 230, 214, 0.03);
+}
+
+.planet-card__index {
+  grid-area: idx;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.planet-card__index span {
+  color: var(--paper-2);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.planet-card__index small {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  letter-spacing: 0.1em;
+}
+
+.planet-card__visual {
+  grid-area: orb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+}
+
+.planet-orb {
+  position: relative;
+  display: block;
+  width: 84px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--planet-color, var(--paper-2));
+  box-shadow: inset -16px -10px 0 rgba(0, 0, 0, 0.28);
+}
+
+.planet-card:nth-child(3n) .planet-orb {
+  width: 100px;
+}
+
+.planet-card:nth-child(4n) .planet-orb {
+  width: 70px;
+}
+
+.planet-orb--ringed::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 154%;
+  height: 34%;
+  border: 1px solid var(--paper-2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-17deg);
+}
+
+.planet-card.is-locked .planet-orb {
+  background: transparent;
+  border: 1px dashed var(--muted);
+  box-shadow: none;
+  opacity: 0.65;
+}
+
+.planet-card.is-locked .planet-orb::before {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.planet-card.is-locked .planet-orb--ringed::after {
+  border-color: var(--muted);
+}
+
+.planet-card__body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.planet-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
+}
+
+.planet-card__head h3 {
+  font-size: clamp(23px, 2.4vw, 30px);
+}
+
+.planet-card__status {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.planet-card.is-done .planet-card__status {
+  color: var(--teal);
+}
+
+.planet-card.is-locked .planet-card__status {
+  color: var(--verm);
+}
+
+.planet-card__body p {
+  max-width: 58ch;
+  margin: 6px 0 12px;
+  color: var(--paper-2);
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+.planet-card__side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.data-line {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.data-line b {
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* --- Compounds ----------------------------------------------------------- */
+.chem-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.chem-card {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 190px;
+  gap: clamp(18px, 3vw, 40px);
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.18s;
+}
+
+.chem-card:nth-child(even) {
+  padding-left: clamp(0px, 4vw, 52px);
+  border-left: 1px solid var(--line);
+}
+
+.chem-card:hover {
+  background: rgba(237, 230, 214, 0.03);
+}
+
+.chem-card__formula span {
+  display: block;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4.4vw, 56px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.chem-card.is-done .chem-card__formula span {
+  color: var(--verm);
+}
+
+.chem-card__formula small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+}
+
+.chem-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+}
+
+.chem-card__head h3 {
+  font-size: clamp(20px, 2.2vw, 25px);
+}
+
+.chem-card__status {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.chem-card.is-done .chem-card__status {
+  color: var(--verm);
+}
+
+.chem-card__body p {
+  max-width: 54ch;
+  margin: 5px 0 10px;
+  color: var(--paper-2);
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+.chem-card__side {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+/* --- Roadmap ------------------------------------------------------------- */
+.roadmap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 24px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.roadmap-toolbar__count {
+  color: var(--paper-2);
+}
+
+@media (min-width: 992px) {
+  .roadmap-toolbar__scroll {
+    display: none;
+  }
+}
+
+.roadmap-frame {
+  height: auto;
+  margin-top: 14px;
+  background: #0a0907;
+  border: 1px solid var(--line-strong);
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: crosshair;
+}
+
+.roadmap-frame::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.roadmap-frame::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+}
+
+.roadmap-board {
+  position: relative;
+  background-image:
+    repeating-linear-gradient(to right, rgba(237, 230, 214, 0.045) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(to bottom, rgba(237, 230, 214, 0.045) 0 1px, transparent 1px 40px);
+}
+
+.board-coord {
+  position: absolute;
+  color: rgba(237, 230, 214, 0.28);
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  letter-spacing: 0.14em;
+  pointer-events: none;
+}
+
+.board-coord--n {
+  top: 10px;
+  left: 12px;
+}
+
+.board-coord--e {
+  top: 10px;
+  right: 12px;
+}
+
+.board-coord--s {
+  bottom: 10px;
+  right: 12px;
+}
+
+.roadmap-colhead {
+  position: absolute;
+  top: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+
+.roadmap-colhead span {
+  color: var(--verm);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.16em;
+}
+
+.roadmap-colhead b {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.roadmap-colhead--element span {
+  color: var(--amber);
+}
+
+.roadmap-colhead--chemical span {
+  color: var(--teal);
+}
+
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wire {
+  fill: none;
+  stroke: rgba(237, 230, 214, 0.18);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.wire.is-done {
+  stroke: var(--teal);
+  stroke-dasharray: none;
+}
+
+.wire.is-lit {
+  stroke: var(--verm);
+  stroke-width: 1.6;
+  stroke-dasharray: none;
+}
+
+.roadnode {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 9px 11px;
+  background: var(--ink);
+  border: 1px dashed var(--line-strong);
+  color: var(--paper-2);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.roadnode:hover {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.roadnode__glyph {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--paper);
+}
+
+.roadnode__name {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roadnode__sub {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  letter-spacing: 0.1em;
+}
+
+.roadnode--planet {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 9px;
+  align-content: center;
+  width: 160px;
+  height: 74px;
+}
+
+.roadnode__disc {
+  grid-row: span 2;
+  width: 24px;
+  height: 24px;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--planet-color, var(--paper-2));
+  box-shadow: inset -5px -3px 0 rgba(0, 0, 0, 0.28);
+}
+
+.roadnode--planet .roadnode__name {
+  align-self: end;
+}
+
+.roadnode--element {
+  width: 140px;
+  height: 74px;
+}
+
+.roadnode--element .roadnode__glyph {
+  font-size: 26px;
+}
+
+.roadnode--chemical {
+  width: 300px;
+  height: 78px;
+}
+
+.roadnode--chemical .roadnode__glyph {
+  font-size: 22px;
+}
+
+.roadnode.is-completed {
+  background: var(--paper);
+  border-style: solid;
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+.roadnode.is-completed .roadnode__glyph {
+  color: var(--ink);
+}
+
+.roadnode.is-completed .roadnode__sub {
+  color: var(--verm);
+}
+
+.roadnode.is-completed .roadnode__disc {
+  box-shadow: inset -5px -3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.roadnode.is-focused {
+  outline: 2px solid var(--verm);
+  outline-offset: 2px;
+  z-index: 3;
+}
+
+.roadmap-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--verm);
+}
+
+.roadmap-info.is-empty {
+  border-left-color: var(--line-strong);
+}
+
+.roadmap-info__kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--verm);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.16em;
+}
+
+.roadmap-info.is-empty .roadmap-info__kicker {
+  color: var(--muted);
+}
+
+.roadmap-info__copy b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 600;
+}
+
+.roadmap-info__copy p {
+  max-width: 76ch;
+  margin-top: 4px;
+  color: var(--paper-2);
+  font-size: 12px;
+}
+
+.roadmap-info__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+}
+
+.roadmap-info__action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.roadmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+}
+
+.roadmap-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.roadmap-legend .line {
+  display: inline-block;
+  width: 30px;
+  height: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.roadmap-legend .line--focus {
+  border-top: 2px solid var(--verm);
+}
+
+.roadmap-legend .line--done {
+  border-top: 1px solid var(--teal);
+}
+
+.roadmap-legend .line--todo {
+  border-top: 1px dashed var(--muted);
+}
+
+.roadmap-legend .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--paper);
+}
+
+/* --- Archive / collection ------------------------------------------------ */
+.index-ledger {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.2fr;
+  border-top: 2px solid var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.index-ledger__item {
+  padding: 20px 20px 20px 0;
+  border-right: 1px solid var(--line);
+}
+
+.index-ledger__label {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+}
+
+.index-ledger__item b,
+.index-ledger__total b {
+  display: block;
+  margin: 4px 0 2px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.index-ledger__item b em,
+.index-ledger__total b em {
+  color: var(--muted);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.index-ledger__item small,
+.index-ledger__total small {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+}
+
+.index-ledger__total {
+  padding: 20px 0 20px 24px;
+}
+
+.index-ledger__total b {
+  color: var(--verm);
+}
+
+.stamp-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.stamp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px dashed var(--line-strong);
+}
+
+.stamp:nth-child(2n) {
+  transform: rotate(-0.6deg);
+}
+
+.stamp__mark {
+  width: 26px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+.stamp b {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stamp small {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.04em;
+}
+
+.stamp.is-done {
+  border-style: solid;
+  border-color: var(--verm);
+}
+
+.stamp.is-done .stamp__mark {
+  color: var(--verm);
+}
+
+.element-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 140px;
+  grid-auto-flow: dense;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.element-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: rgba(237, 230, 214, 0.02);
+  border: 1px solid var(--line-strong);
+  color: var(--paper);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.element-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--el-color, var(--muted));
+  transition: height 0.16s;
+}
+
+.element-tile:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+.element-tile:hover::before {
+  height: 6px;
+}
+
+.element-tile:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.element-tile:nth-child(3) { grid-column: span 2; }
+.element-tile:nth-child(5) { grid-column: span 2; }
+
+.element-tile__number {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.element-tile__symbol {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.6vw, 48px);
+  font-weight: 600;
+  line-height: 0.9;
+}
+
+.element-tile:nth-child(1) .element-tile__symbol {
+  font-size: clamp(72px, 8vw, 108px);
+}
+
+.element-tile__name {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.element-tile__use {
+  color: var(--muted);
+  font-size: 8.5px;
+  line-height: 1.4;
+}
+
+.element-tile__category {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  letter-spacing: 0.08em;
+}
+
+.element-tile:hover .element-tile__number,
+.element-tile:hover .element-tile__use,
+.element-tile:hover .element-tile__category {
+  color: rgba(12, 11, 9, 0.62);
+}
+
+.element-tile.is-locked {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.element-tile.is-locked::before {
+  background: var(--muted);
+  opacity: 0.4;
+}
+
+.element-tile.is-locked .element-tile__symbol {
+  color: rgba(237, 230, 214, 0.34);
+}
+
+.element-tile.is-locked:hover {
+  background: rgba(237, 230, 214, 0.06);
+  color: var(--paper);
+}
+
+.element-tile.is-locked:hover .element-tile__symbol {
+  color: var(--paper);
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 138px;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.album-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.album-item:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.album-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.7);
+  transition: filter 0.25s, transform 0.25s;
+}
+
+.album-item:hover img {
+  filter: saturate(1);
+  transform: scale(1.03);
+}
+
+.album-item b,
+.album-item small {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.album-item small {
+  color: var(--paper-2);
+  font-size: 6.5px;
+}
+
+.collection-lower {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(28px, 4vw, 52px);
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.kind-ledger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.kind-ledger b {
+  margin-left: 4px;
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.step-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-list li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.step-list span {
+  color: var(--verm);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.step-list p {
+  color: var(--paper-2);
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* --- Responsive: views --------------------------------------------------- */
+@media (max-width: 1199.98px) {
+  .planet-card,
+  .planet-card:nth-child(even) {
+    grid-template-columns: 54px 150px minmax(0, 1fr);
+    grid-template-areas:
+      "idx orb body"
+      "idx orb side";
+  }
+
+  .planet-card__side {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .chem-card {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .chem-card__side {
+    grid-column: 2;
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .index-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .index-ledger__item:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .index-ledger__item:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .index-ledger__total {
+    border-top: 1px solid var(--line);
+    padding-left: 20px;
+  }
+
+  .stamp-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .element-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 124px;
+  }
+
+  .element-tile:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .element-tile:nth-child(2),
+  .element-tile:nth-child(3) { grid-column: span 2; }
+
+  .album-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .collection-lower {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .planet-card,
+  .planet-card:nth-child(even) {
+    grid-template-columns: 46px 92px minmax(0, 1fr);
+    grid-template-areas:
+      "idx orb body"
+      "side side side";
+    gap: 10px 14px;
+    padding: 20px 0;
+  }
+
+  .planet-card__visual {
+    min-height: 76px;
+  }
+
+  .planet-card:nth-child(3n) .planet-orb,
+  .planet-card:nth-child(4n) .planet-orb {
+    width: 72px;
+  }
+
+  .planet-card__side {
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .chem-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px 0;
+  }
+
+  .chem-card:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .chem-card__side {
+    grid-column: 1;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .roadmap-info {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .roadmap-info__action {
+    justify-content: flex-start;
+  }
+
+  .stamp-row {
+    grid-template-columns: 1fr;
+  }
+
+  .element-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 116px;
+  }
+
+  .element-tile,
+  .element-tile:nth-child(2),
+  .element-tile:nth-child(3),
+  .element-tile:nth-child(5) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .element-tile:nth-child(1),
+  .element-tile:last-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .element-tile__category {
+    display: none;
+  }
+
+  .album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 120px;
+  }
+
+  .album-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+/* --- Reactions ----------------------------------------------------------- */
+.reaction-card .chem-card__formula span {
+  font-size: clamp(24px, 2.8vw, 38px);
+}
+
+.reaction-arrow {
+  margin: 8px 0 10px;
+  color: var(--verm);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.reaction-card .el-chip-row {
+  margin-top: 4px;
+}
+
+/* --- Reaction lab: tabs -------------------------------------------------- */
+.reaction-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0 4px;
+}
+
+.reaction-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+
+.reaction-tab span {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+}
+
+.reaction-tab b {
+  color: var(--paper-2);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.reaction-tab small {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.reaction-tab:hover {
+  border-color: var(--paper-2);
+}
+
+.reaction-tab.is-active {
+  border-color: var(--verm);
+  background: rgba(224, 92, 60, 0.08);
+  color: var(--paper);
+}
+
+.reaction-tab.is-active b {
+  color: var(--paper);
+}
+
+/* --- Reaction lab: problem cards ---------------------------------------- */
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-strong);
+}
+
+.problem-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 150px;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.problem-card__no {
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.problem-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.problem-card__formula {
+  color: var(--paper-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.problem-card__formula i {
+  color: var(--verm);
+  font-style: normal;
+}
+
+.problem-card h3 {
+  margin: 0;
+  font-size: clamp(15px, 1.6vw, 19px);
+}
+
+.problem-card__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.problem-card__steps span {
+  padding: 2px 7px;
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+
+.problem-card__steps span.is-ok {
+  border-style: solid;
+  border-color: rgba(127, 216, 255, 0.4);
+  color: var(--sky, #7fd8ff);
+}
+
+.problem-card__side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.problem-card.is-done .problem-card__no {
+  color: var(--teal);
+}
+
+.problem-progress {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.problem-progress span {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.problem-progress span.is-ok {
+  border-style: solid;
+  border-color: rgba(127, 216, 255, 0.4);
+  color: var(--sky, #7fd8ff);
+}
+
+@media (max-width: 767.98px) {
+  .problem-card {
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .problem-card__side {
+    grid-column: 2;
+  }
+
+  .problem-card__no {
+    font-size: 20px;
+  }
+}

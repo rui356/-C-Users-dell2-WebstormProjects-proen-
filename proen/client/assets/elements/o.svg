@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <defs>
+    <radialGradient id="o-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8fe3c0" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#8fe3c0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="o-drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fe3c0" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#8fe3c0" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="130" r="104" fill="url(#o-glow)"/>
+  <path d="M200 58c18 24 34 43 34 62 0 21-15 36-34 36s-34-15-34-36c0-19 16-38 34-62z" fill="url(#o-drop)" stroke="#8fe3c0" stroke-width="1.8"/>
+  <path d="M186 116c4-10 10-19 18-29" fill="none" stroke="#ede6d6" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+  <g fill="#ede6d6" stroke="#8fe3c0" stroke-width="1.4">
+    <circle cx="120" cy="160" r="16" fill-opacity=".12"/>
+    <circle cx="156" cy="186" r="9" fill-opacity=".2"/>
+    <circle cx="254" cy="176" r="16" fill-opacity=".12"/>
+  </g>
+  <g stroke="#ede6d6" stroke-width="1.4" opacity=".55">
+    <path d="M136 160h-16M254 160v16M212 128l22-8"/>
+  </g>
+  <g transform="translate(300 68)" fill="none" stroke="#ede6d6" stroke-width="1.5">
+    <circle cx="0" cy="0" r="30" stroke-opacity=".5"/>
+    <path d="M-30 0h60M0-30v60" stroke-opacity=".25"/>
+    <path d="M-21-21c12 12 12 30 0 42M21-21c-12 12-12 30 0 42" stroke="#8fe3c0" stroke-opacity=".7"/>
+  </g>
+  <g fill="#ede6d6" opacity=".55">
+    <circle cx="66" cy="66" r="1.5"/><circle cx="92" cy="214" r="1.1"/>
+    <circle cx="336" cy="196" r="1.4"/><circle cx="330" cy="42" r="1.1"/>
+  </g>
+  <text x="200" y="248" text-anchor="middle" fill="#ede6d6" opacity=".5" font-family="monospace" font-size="10" letter-spacing="4">OXYGEN</text>
+</svg>

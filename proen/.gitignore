@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.cache/
+
+# runtime data (SQLite database, WAL/SHM)
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# local files
+.env
+*.log
+tmp-*.png

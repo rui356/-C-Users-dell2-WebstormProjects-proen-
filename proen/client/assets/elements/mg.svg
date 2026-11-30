@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <defs>
+    <radialGradient id="mg-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b9e48b" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#b9e48b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mg-leaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9e48b" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#b9e48b" stop-opacity=".65"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="130" r="104" fill="url(#mg-glow)"/>
+  <path d="M200 196c-46 0-82-34-82-76 44-6 78 10 90 42" fill="url(#mg-leaf)" stroke="#b9e48b" stroke-width="1.8"/>
+  <path d="M200 196c46 0 82-34 82-76-44-6-78 10-90 42" fill="url(#mg-leaf)" stroke="#b9e48b" stroke-width="1.8"/>
+  <path d="M200 196V92M200 150l-44-22M200 132l48-32M200 166l38-18" fill="none" stroke="#b9e48b" stroke-width="1.4" stroke-opacity=".75"/>
+  <g transform="translate(200 72)">
+    <circle r="20" fill="#b9e48b" fill-opacity=".16" stroke="#b9e48b" stroke-width="1.4"/>
+    <path d="M0-13l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ede6d6"/>
+  </g>
+  <g fill="#ede6d6" opacity=".7">
+    <path d="M84 92l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    <path d="M312 106l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/>
+  </g>
+  <g fill="none" stroke="#ede6d6" stroke-width="1.2" opacity=".45">
+    <path d="M80 176c16-8 28-6 40 2M300 176c-12-8-24-6-34 2"/>
+  </g>
+  <text x="200" y="248" text-anchor="middle" fill="#ede6d6" opacity=".5" font-family="monospace" font-size="10" letter-spacing="4">MAGNESIUM</text>
+</svg>

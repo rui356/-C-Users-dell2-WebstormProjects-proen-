@@ -1,0 +1,29 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <defs>
+    <radialGradient id="n-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b8c6ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#b8c6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="n-cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ede6d6" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#b8c6ff" stop-opacity=".05"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="128" r="104" fill="url(#n-glow)"/>
+  <g fill="url(#n-cloud)" stroke="#b8c6ff" stroke-width="1.6">
+    <path d="M112 136c-18 0-32-13-32-29s14-29 32-29c2-17 17-30 35-30 14 0 26 8 32 19 6-4 12-6 19-6 18 0 32 14 32 31 0 4-1 8-2 11 12 4 20 15 20 28 0 17-14 30-32 30H112z"/>
+  </g>
+  <path d="M112 136c-18 0-32-13-32-29s14-29 32-29c2-17 17-30 35-30 14 0 26 8 32 19" fill="none" stroke="#ede6d6" stroke-width="1.2" stroke-opacity=".35"/>
+  <g stroke="#b8c6ff" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M174 142l-14 30h24l-10 32" stroke="#ede6d6" stroke-opacity=".85"/>
+    <path d="M234 142l-14 30h24l-10 32" stroke="#ede6d6" stroke-opacity=".55"/>
+  </g>
+  <g transform="translate(200 206)" stroke="#b8c6ff" stroke-width="1.5" fill="none">
+    <path d="M0 0v-22M0-22l-9-12M0-22l9-12M0-14l-7-8M0-14l7-8"/>
+  </g>
+  <g fill="#ede6d6" opacity=".55">
+    <circle cx="72" cy="66" r="1.4"/><circle cx="330" cy="64" r="1.2"/>
+    <circle cx="78" cy="200" r="1.2"/><circle cx="326" cy="206" r="1.4"/>
+  </g>
+  <text x="200" y="248" text-anchor="middle" fill="#ede6d6" opacity=".5" font-family="monospace" font-size="10" letter-spacing="4">NITROGEN</text>
+</svg>

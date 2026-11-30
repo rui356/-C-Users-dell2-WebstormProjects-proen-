@@ -1,0 +1,27 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <defs>
+    <radialGradient id="he-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c7b6ff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#c7b6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="128" r="102" fill="url(#he-glow)"/>
+  <g fill="none" stroke="#c7b6ff" stroke-width="1.5">
+    <path d="M122 150c-4-22 4-42 20-48 12-5 24 1 27 14 4 17-3 39-17 48-10 7-26 1-30-14z" fill="#c7b6ff" fill-opacity=".14"/>
+    <path d="M176 124c-3-18 3-34 16-39 10-4 19 1 22 11 3 14-2 31-13 39-8 6-21 1-25-11z" fill="#c7b6ff" fill-opacity=".18"/>
+    <path d="M224 164c-4-20 3-37 18-43 11-4 22 1 25 12 4 15-3 35-15 43-10 6-24 1-28-12z" fill="#c7b6ff" fill-opacity=".12"/>
+    <circle cx="140" cy="172" r="3" fill="#ede6d6" stroke="none"/>
+    <circle cx="196" cy="146" r="3" fill="#ede6d6" stroke="none"/>
+    <circle cx="244" cy="188" r="3" fill="#ede6d6" stroke="none"/>
+    <path d="M138 164c2 12 8 20 16 23M194 140c2 10 7 17 14 20M242 180c2 11 7 18 14 21" stroke="#ede6d6" stroke-opacity=".35"/>
+  </g>
+  <g transform="translate(288 86)" stroke="#ede6d6" stroke-width="1.6" fill="none">
+    <path d="M0 0v38M-19 19h38M-13-13L13 13M-13 13L13-13" stroke="#ede6d6" stroke-opacity=".8"/>
+    <circle cx="0" cy="0" r="7" fill="#c7b6ff" fill-opacity=".2" stroke="#c7b6ff"/>
+  </g>
+  <g fill="#ede6d6" opacity=".55">
+    <circle cx="68" cy="70" r="1.4"/><circle cx="330" cy="58" r="1.2"/>
+    <circle cx="70" cy="206" r="1.1"/><circle cx="332" cy="210" r="1.5"/>
+  </g>
+  <text x="200" y="248" text-anchor="middle" fill="#ede6d6" opacity=".5" font-family="monospace" font-size="10" letter-spacing="4">HELIUM</text>
+</svg>
