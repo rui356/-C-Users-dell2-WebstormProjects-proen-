@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>掲示用QRコード｜奥州宇宙遊学館 元素たんけん</title>
+  <style>
+    :root {
+      --ink: #0c0b09;
+      --paper: #ede6d6;
+      --muted: #918876;
+      --line: rgba(237, 230, 214, 0.22);
+      --verm: #ff4a2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 24px 56px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Zen Kaku Gothic New", "Yu Gothic", sans-serif;
+      line-height: 1.7;
+    }
+    .sheet-head {
+      max-width: 1080px;
+      margin: 0 auto 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sheet-head span {
+      color: var(--verm);
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+    }
+    h1 {
+      margin: 6px 0 8px;
+      font-family: "Shippori Mincho", "Yu Mincho", serif;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 600;
+    }
+    .sheet-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .sheet-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .sheet-actions button,
+    .sheet-actions a {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      background: none;
+      color: var(--paper);
+      font: inherit;
+      font-size: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .sheet-actions button:hover,
+    .sheet-actions a:hover { border-color: var(--verm); color: var(--verm); }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .qr-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: #12100c;
+    }
+    .qr-card__head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+    .qr-card h2 {
+      margin: 4px 0 2px;
+      font-family: "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .qr-card__place { color: var(--muted); font-size: 11px; }
+    .qr-card img {
+      width: 100%;
+      max-width: 220px;
+      margin: 12px auto 8px;
+      display: block;
+      background: #fff;
+      padding: 8px;
+    }
+    .qr-card code {
+      display: block;
+      text-align: center;
+      color: var(--verm);
+      font-family: monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .sheet-note {
+      max-width: 1080px;
+      margin: 26px auto 0;
+      color: var(--muted);
+      font-size: 11px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    @media (max-width: 820px) {
+      .qr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .qr-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      :root { --ink: #fff; --paper: #111; --muted: #555; --line: #bbb; --verm: #b3260f; }
+      body { padding: 0; background: #fff; color: #111; }
+      .sheet-actions { display: none; }
+      .qr-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .qr-card { background: #fff; break-inside: avoid; }
+      .qr-card img { max-width: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sheet-head">
+    <span>OSHOU SPACE &amp; ASTRONOMY MUSEUM / QR SHEET</span>
+    <h1>掲示用QRコード</h1>
+    <p>各展示の近くに置いてください。読み取ると展示クイズに進み、元素カードが手に入ります。</p>
+    <div class="sheet-actions">
+      <button type="button" onclick="window.print()">印刷する</button>
+      <a href="/">ゲームにもどる</a>
+    </div>
+  </header>
+
+  <main class="qr-grid">
+    <article class="qr-card">
+      <div class="qr-card__head"><span>01 / 1F</span><span>ELEMENTS H・O</span></div>
+      <h2>大地</h2>
+      <p class="qr-card__place">1F 常設展示室「大地」</p>
+      <img src="/assets/qr/e1.svg" alt="大地エリアのQRコード">
+      <code>OSAM-1F-DAICHI</code>
+    </article>
+    <article class="qr-card">
+      <div class="qr-card__head"><span>02 / 1F</span><span>ELEMENT He</span></div>
+      <h2>4次元デジタル宇宙シアター</h2>
+      <p class="qr-card__place">1F 4次元デジタル宇宙シアター</p>
+      <img src="/assets/qr/e2.svg" alt="4次元デジタル宇宙シアターのQRコード">
+      <code>OSAM-1F-THEATER</code>
+    </article>
+    <article class="qr-card">
+      <div class="qr-card__head"><span>03 / 1F</span><span>ELEMENTS Si・Mg</span></div>
+      <h2>月</h2>
+      <p class="qr-card__place">1F 常設展示室「月」</p>
+      <img src="/assets/qr/e3.svg" alt="月エリアのQRコード">
+      <code>OSAM-1F-MOON</code>
+    </article>
+    <article class="qr-card">
+      <div class="qr-card__head"><span>04 / 2F</span><span>ELEMENTS Fe・C</span></div>
+      <h2>銀河</h2>
+      <p class="qr-card__place">2F 常設展示室「銀河」</p>
+      <img src="/assets/qr/e4.svg" alt="銀河エリアのQRコード">
+      <code>OSAM-2F-GALAXY</code>
+    </article>
+    <article class="qr-card">
+      <div class="qr-card__head"><span>05 / 2F</span><span>ELEMENT N</span></div>
+      <h2>風</h2>
+      <p class="qr-card__place">2F 常設展示室「風」</p>
+      <img src="/assets/qr/e5.svg" alt="風エリアのQRコード">
+      <code>OSAM-2F-WIND</code>
+    </article>
+    <article class="qr-card">
+      <div class="qr-card__head"><span>06 / 2F</span><span>ELEMENTS Na・Cl</span></div>
+      <h2>星</h2>
+      <p class="qr-card__place">2F 常設展示室「星」</p>
+      <img src="/assets/qr/e6.svg" alt="星エリアのQRコード">
+      <code>OSAM-2F-STARS</code>
+    </article>
+  </main>
+
+  <p class="sheet-note">
+    ※このQRコードは「奥州宇宙遊学館をモデルにした学習用デモ」のためのサンプルです。実際の館内掲示とは異なります。
+  </p>
+</body>
+</html>
