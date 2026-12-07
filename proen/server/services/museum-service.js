@@ -50,6 +50,7 @@ function getCatalog(db) {
   const planetRows = db.prepare('SELECT * FROM planets ORDER BY sort_order ASC').all();
   const reactionRows = db.prepare('SELECT * FROM reactions ORDER BY sort_order ASC').all();
   const problemRows = db.prepare('SELECT * FROM problems ORDER BY sort_order ASC').all();
+  const compoundRows = db.prepare('SELECT * FROM compounds ORDER BY sort_order ASC').all();
 
   // 関係テーブルはシード順（rowid 順）で返し、図鑑の並びを安定させます。
   const exhibitLinks = groupBy(
@@ -72,6 +73,13 @@ function getCatalog(db) {
     'problem_id',
     'element_code'
   );
+  const compoundLinks = new Map();
+  for (const row of db
+    .prepare('SELECT compound_id, element_code, quantity FROM compound_elements ORDER BY rowid ASC')
+    .all()) {
+    if (!compoundLinks.has(row.compound_id)) compoundLinks.set(row.compound_id, []);
+    compoundLinks.get(row.compound_id).push({ code: row.element_code, quantity: row.quantity });
+  }
 
   return {
     elements: elementRows.map((row) => ({
@@ -125,6 +133,16 @@ function getCatalog(db) {
       categoryOptions: parseJsonArray(row.category_options),
       productOptions: parseJsonArray(row.product_options),
       elements: problemLinks.get(row.id) || []
+    })),
+    compounds: compoundRows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      formula: row.formula,
+      color: row.color,
+      description: row.description,
+      uses: row.uses,
+      trivia: row.trivia,
+      elements: compoundLinks.get(row.id) || []
     }))
   };
 }

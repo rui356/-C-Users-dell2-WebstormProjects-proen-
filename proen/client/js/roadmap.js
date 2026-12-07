@@ -1,4 +1,4 @@
-/** 発見ロードマップのSVG描画とフォーカス制御。 */
+﻿/** 発見ロードマップのSVG描画とフォーカス制御。 */
 import {
   store,
   planetOf,
@@ -86,7 +86,7 @@ function infoMarkup(key) {
     if (!planet) return null;
     const done = isPlanetSurveyed(id);
     return {
-      kicker: 'PLANET NODE',
+      kicker: '惑星ノード',
       title: `${planet.name}｜${done ? '調査済み' : '惑星を調査'}`,
       description: planet.description,
       meta: planet.elements.map(chip).join(''),
@@ -98,7 +98,7 @@ function infoMarkup(key) {
     if (!element) return null;
     const found = isElementFound(id);
     return {
-      kicker: 'ELEMENT NODE',
+      kicker: '元素ノード',
       title: `${element.code}｜${element.name}`,
       description: found ? element.summary : 'まだ発見していない元素カードです。館内の展示でQRを読み取ると、詳しい情報が読めます。',
       meta: `<span class="status-badge ${found ? 'is-done' : ''}">${found ? '発見済み' : '未発見'}</span>`,
@@ -116,7 +116,7 @@ export function renderRoadmapInfo() {
     info.className = 'roadmap-info is-empty';
     info.innerHTML = `
       <div class="roadmap-info__copy">
-        <span class="roadmap-info__kicker">READOUT</span>
+        <span class="roadmap-info__kicker">読み取り</span>
         <b>ノードを選んでみよう</b>
         <p>惑星・元素のカードをタップすると、ここに説明と次のアクションが表示されます。</p>
       </div>

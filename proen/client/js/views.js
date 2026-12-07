@@ -1,4 +1,4 @@
-/** 各画面のHTMLを組み立てるビュー層。 */
+﻿/** 各画面のHTMLを組み立てるビュー層。 */
 import {
   store,
   elementOf,
@@ -8,17 +8,21 @@ import {
   isPlanetSurveyed,
   isReactionCompleted,
   isProblemSolved,
+  isCompoundUnlocked,
+  unlockedCompoundCount,
+  compoundMissingCount,
   foundRelatedCount,
   overallStats
 } from './store.js';
 import { esc, formatDate } from './ui.js';
 import { ROADMAP_GEOMETRY, nodePosition } from './roadmap.js';
+import { COMPOUND_GEOMETRY, compoundNodePosition, compoundInfoMarkup } from './compounds.js';
 
 const KIND_LABEL = {
-  exhibit: 'EXHIBIT',
-  planet: 'PLANET',
-  reaction: 'LAB',
-  problem: 'QUIZ'
+  exhibit: '展示',
+  planet: '惑星',
+  reaction: '実験',
+  problem: 'クイズ'
 };
 
 export function elementArtUrl(code) {
@@ -104,7 +108,7 @@ function recentAttempts(limit = 5) {
   if (!attempts.length) {
     return `
       <div class="empty-state empty-state--slim">
-        <b>NO RECORDS YET</b>
+        <b>記録はまだありません</b>
         <p>クイズに挑戦すると、ここに学びの記録が残ります。</p>
       </div>
     `;
@@ -113,7 +117,7 @@ function recentAttempts(limit = 5) {
     <div class="recent-list">
       ${attempts.map((attempt) => `
         <div class="recent-row">
-          <span class="recent-row__kind">${esc(KIND_LABEL[attempt.kind] || 'NOTE')}</span>
+          <span class="recent-row__kind">${esc(KIND_LABEL[attempt.kind] || '記録')}</span>
           <span class="recent-row__label">${esc(attempt.label)}</span>
           <span class="recent-row__mark ${attempt.correct ? 'is-ok' : 'is-ng'}" aria-label="${attempt.correct ? '正解' : '不正解'}">${attempt.correct ? '○' : '×'}</span>
           <time>${esc(formatDate(attempt.createdAt))}</time>
@@ -148,7 +152,7 @@ function floorGuideMarkup() {
             <article class="floor-room ${done ? 'is-done' : ''}">
               <span class="floor-room__top">
                 <b>${esc(exhibit.title)}</b>
-                <span>${done ? 'VISITED' : 'AREA'}</span>
+                <span>${done ? '訪問済み' : 'エリア'}</span>
               </span>
               <small class="floor-room__lead">${esc(exhibit.lead || exhibit.place.replace(/^\dF\s*/, ''))}</small>
               <p class="floor-room__desc">${esc(exhibit.description)}</p>
@@ -166,7 +170,7 @@ function scanLogMarkup() {
   if (!scans.length) {
     return `
       <div class="scan-empty">
-        <b>NO SCANS YET</b>
+        <b>スキャン履歴はまだありません</b>
         <span>館内のQRコードを読み取ると、ここにスキャン履歴が残ります。</span>
       </div>
     `;
@@ -183,7 +187,7 @@ function scanLogMarkup() {
                 <b>${esc(exhibit?.title || scan.exhibitId)}</b>
                 <small>${esc(scan.code)} / ${esc(formatDate(scan.createdAt))}</small>
               </span>
-              <span class="status-badge ${scan.usedAt ? 'is-done' : ''}">${scan.usedAt ? 'USED' : 'NEW'}</span>
+              <span class="status-badge ${scan.usedAt ? 'is-done' : ''}">${scan.usedAt ? '使用済み' : '新規'}</span>
             </div>
           </li>
         `;
@@ -199,7 +203,7 @@ function qrPanelMarkup(target) {
   return `
     <div class="qr-panel">
       <div class="qr-panel__head">
-        <span>QR READER</span>
+        <span>QR読み取り</span>
         <b>${target ? esc(target.title) : '館内のQRコード'}</b>
       </div>
       <div class="qr-camera" id="qrCamera">
@@ -256,7 +260,7 @@ export function renderScan() {
     <div class="page-view">
       ${viewHead({
         index: '02',
-        label: 'QR / SCANNER',
+        label: 'QR読み取り',
         title: 'QR読み取り所',
         description: '展示のそばにあるQRコードを読み取ると、そのエリアの展示クイズに挑戦できます。カメラが使えないときは、コードを手入力してください。',
         value: `${visited}/${catalog.exhibits.length}`,
@@ -265,7 +269,7 @@ export function renderScan() {
 
       ${target ? `
         <div class="scan-target">
-          <span class="scan-target__kicker">NOW SCANNING</span>
+          <span class="scan-target__kicker">読み取り中</span>
           <b>${esc(target.title)}</b>
           <small>${esc(target.place)}</small>
           <span class="scan-target__code">${esc(target.qrCode)}</span>
@@ -295,6 +299,154 @@ export function renderScan() {
       <div class="scan-rooms">${rooms}</div>
 
       ${finePrint('カメラは localhost または HTTPS でのみ利用できます。館内のQR配置は実在のものとは異なる学習用デモです。')}
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   ホーム
+   ========================================================================== */
+function homeNextActions() {
+  const { catalog } = store;
+  const actions = [];
+
+  const nextExhibit = catalog.exhibits.find((item) => !isExhibitVisited(item.id));
+  if (nextExhibit) {
+    actions.push({
+      title: `「${nextExhibit.title}」のQRコードを読み取る`,
+      description: nextExhibit.place,
+      label: 'QRをひらく',
+      attrs: `data-action="open-scan" data-exhibit="${esc(nextExhibit.id)}"`,
+      tone: 'coral'
+    });
+  }
+
+  const readyPlanet = catalog.planets.find(
+    (item) => !isPlanetSurveyed(item.id) && foundRelatedCount(item.elements) > 0
+  );
+  if (readyPlanet) {
+    actions.push({
+      title: `「${readyPlanet.name}」を調査する`,
+      description: '関連する元素を発見済みです。惑星クイズに挑戦できます。',
+      label: '調査する',
+      attrs: `data-action="open-planet" data-id="${esc(readyPlanet.id)}"`,
+      tone: 'mint'
+    });
+  }
+
+  const nextReaction = catalog.reactions.find((item) => !isReactionCompleted(item.id));
+  if (nextReaction) {
+    actions.push({
+      title: `「${nextReaction.name}」を組み立てる`,
+      description: '生成物カードを並べて、電気分解を完成させよう。',
+      label: '反応ラボへ',
+      attrs: `data-action="open-reaction" data-id="${esc(nextReaction.id)}"`,
+      tone: 'mint'
+    });
+  }
+
+  const nextProblem = catalog.problems.find((item) => !isProblemSolved(item.id));
+  if (nextProblem) {
+    actions.push({
+      title: `「${nextProblem.title}」を解く`,
+      description: '反応の種類と、右辺にできるものを考えよう。',
+      label: '問題をとく',
+      attrs: `data-action="open-problem" data-id="${esc(nextProblem.id)}"`,
+      tone: 'mint'
+    });
+  }
+
+  if (unlockedCompoundCount() > 0) {
+    actions.push({
+      title: '化合物マップを見る',
+      description: '見つけた元素からできている化合物を調べられます。',
+      label: '化合物マップへ',
+      attrs: 'data-view="compounds"',
+      tone: 'ghost'
+    });
+  }
+
+  return actions.slice(0, 3);
+}
+
+export function renderHome() {
+  const { state, catalog } = store;
+  const overall = overallStats();
+  const unlocked = unlockedCompoundCount();
+  const tasks = homeNextActions();
+
+  const stats = [
+    { label: '元素', value: state.foundElements.length, total: catalog.elements.length, view: 'collection', note: '集めた元素カード' },
+    { label: '惑星', value: state.surveyedPlanets.length, total: catalog.planets.length, view: 'planets', note: '調査した惑星' },
+    { label: '反応', value: state.completedReactions.length + state.solvedProblems.length, total: catalog.reactions.length + catalog.problems.length, view: 'reactions', note: '学習した反応' },
+    { label: '化合物', value: unlocked, total: catalog.compounds.length, view: 'compounds', note: '読める化合物' }
+  ];
+
+  return `
+    <div class="page-view home-view">
+      <section class="home-hero">
+        <div class="home-hero__copy">
+          <span class="home-hero__kicker">元素観測所へようこそ</span>
+          <h1>元素をあつめて、<br><em>宇宙と反応</em>をしらべよう。</h1>
+          <p>館内のQRコードを読み取って元素カードを集め、惑星・反応・化合物のひみつを調べる学習ゲームです。</p>
+          <div class="home-hero__actions">
+            <button class="btn-pop btn-pop--coral btn-pop--lg" type="button" data-view="scan">
+              QRコードを読み取る <span class="btn-pop__arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="btn-pop btn-pop--ghost btn-pop--lg" type="button" data-action="toggle-menu">
+              メニューを見る
+            </button>
+          </div>
+        </div>
+        <aside class="home-plate" aria-label="探検の達成度">
+          <span class="home-plate__label">探検達成度</span>
+          <b>${overall.percent}<em>%</em></b>
+          ${progress(overall.done, overall.total, '探検の達成度')}
+          <small>${overall.done} / ${overall.total} の記録</small>
+          <span class="home-plate__hint">元素・惑星・反応を合わせた達成度です。</span>
+        </aside>
+      </section>
+
+      <div class="home-stats">
+        ${stats.map((item) => `
+          <button class="home-stat" type="button" data-view="${esc(item.view)}">
+            <span class="home-stat__label">${esc(item.label)}</span>
+            <b>${item.value}<em> / ${item.total}</em></b>
+            <small>${esc(item.note)}</small>
+            ${progress(item.value, item.total, `${item.label}の達成度`)}
+          </button>
+        `).join('')}
+      </div>
+
+      <section class="home-next" aria-labelledby="homeNextTitle">
+        <div class="home-next__head">
+          <div>
+            <span class="home-next__kicker">つぎにやること</span>
+            <h2 id="homeNextTitle">この続きから、たんけんしよう。</h2>
+          </div>
+          <button class="sec-head__link" type="button" data-action="toggle-menu">メニューへ <span aria-hidden="true">→</span></button>
+        </div>
+        ${tasks.length
+          ? `<div class="home-task-list">
+              ${tasks.map((task, index) => `
+                <article class="home-task">
+                  <span class="home-task__no">${String(index + 1).padStart(2, '0')}</span>
+                  <div class="home-task__copy">
+                    <b>${esc(task.title)}</b>
+                    <p>${esc(task.description)}</p>
+                  </div>
+                  <button class="btn-pop btn-pop--${task.tone} btn-pop--sm" type="button" ${task.attrs}>
+                    ${esc(task.label)} <span class="btn-pop__arrow" aria-hidden="true">→</span>
+                  </button>
+                </article>
+              `).join('')}
+            </div>`
+          : `<div class="empty-state empty-state--slim">
+              <b>すべての記録を達成しました</b>
+              <p>元素カード帳で集めたカードを見たり、館内をもう一度めぐったりできます。</p>
+              <button class="btn-pop btn-pop--coral btn-pop--sm mt-2" type="button" data-view="collection">元素カード帳を見る</button>
+            </div>`}
+      </section>
     </div>
   `;
 }
@@ -350,10 +502,10 @@ export function renderMuseum() {
           </div>
         </div>
         <aside class="specimen-plate" aria-label="収集状況">
-          <div class="specimen-plate__head"><span>SPECIMEN PLATE</span><span>NO.001</span></div>
+          <div class="specimen-plate__head"><span>元素カード</span><span>NO.001</span></div>
           <div class="specimen-plate__glyph" aria-hidden="true">${esc(plateGlyph)}</div>
           <div class="specimen-plate__scale" aria-hidden="true">${'<i></i>'.repeat(12)}</div>
-          <div class="specimen-plate__meta"><span>COLLECTED</span><span>${state.foundElements.length} / ${catalog.elements.length}</span></div>
+          <div class="specimen-plate__meta"><span>発見済み</span><span>${state.foundElements.length} / ${catalog.elements.length}</span></div>
           <div class="specimen-plate__index">
             <b>${overall.percent}<em>%</em></b>
             <small>INDEX COMPLETE / 探検達成度</small>
@@ -479,8 +631,8 @@ export function renderPlanets() {
           <div class="el-chip-row">${chips}</div>
         </div>
         <div class="planet-card__side">
-          <div class="data-line">RELATED <b>${found} / ${planet.elements.length}</b></div>
-          <div class="data-line">INDEX <b>${surveyed ? 'FILED' : locked ? 'WAITING' : 'OPEN'}</b></div>
+          <div class="data-line">関連 <b>${found} / ${planet.elements.length}</b></div>
+          <div class="data-line">記録 <b>${surveyed ? '調査済み' : locked ? '待機中' : '受付中'}</b></div>
           <button class="btn-pop ${surveyed || locked ? 'btn-pop--ghost' : 'btn-pop--coral'} btn-pop--sm btn-pop--block" type="button" data-action="open-planet" data-id="${esc(planet.id)}">
             ${surveyed ? '調査ノートを見る' : locked ? '元素を探しにいく' : '惑星を調査する'} <span class="btn-pop__arrow" aria-hidden="true">→</span>
           </button>
@@ -493,14 +645,14 @@ export function renderPlanets() {
     <div class="page-view">
       ${viewHead({
         index: '04',
-        label: 'PLANETS / FIELD NOTES',
+        label: '惑星 / フィールドノート',
         title: '惑星図鑑',
         description: '館内で見つけた元素を手がかりに、8つの惑星の特徴を調べよう。関連する元素を1つ以上発見すると、調査クイズに挑戦できます。',
         value: `${done}/8`,
         total: 'SURVEYED / 調査済み'
       })}
 
-      ${noteBlock('FIELD NOTE', '<b>惑星は元素から「作る」のではなく、元素の視点で「調べる」もの。</b> たとえば火星の赤い色は酸化鉄、木星の大気は水素とヘリウムが主体です。展示で元素カードを集めてから挑戦しよう。', 'note-block--map')}
+      ${noteBlock('惑星メモ', '<b>惑星は元素から「作る」のではなく、元素の視点で「調べる」もの。</b> たとえば火星の赤い色は酸化鉄、木星の大気は水素とヘリウムが主体です。展示で元素カードを集めてから挑戦しよう。', 'note-block--map')}
 
       ${secHead('01', '8つの惑星を調査する', '元素カードを集めると調査できる惑星が増えます')}
 
@@ -534,15 +686,15 @@ export function renderReactions() {
         <div class="chem-card__body">
           <div class="chem-card__head">
             <h3>${esc(reaction.name)}</h3>
-            <span class="chem-card__status">${completed ? 'FILED' : 'OPEN'}</span>
+            <span class="chem-card__status">${completed ? '完了' : '未完了'}</span>
           </div>
           <p>${esc(reaction.description)}</p>
           <p class="reaction-arrow">→ 右辺の生成物を組み立てる</p>
           <div class="el-chip-row" aria-label="関係する元素">${chips}</div>
         </div>
         <div class="chem-card__side">
-          <div class="data-line">PRODUCTS <b>${reaction.slots}</b></div>
-          <div class="data-line">TRIALS <b>${attempts}</b></div>
+          <div class="data-line">生成物 <b>${reaction.slots}</b></div>
+          <div class="data-line">挑戦 <b>${attempts}</b></div>
           <button class="btn-pop ${completed ? 'btn-pop--ghost' : 'btn-pop--mint'} btn-pop--sm btn-pop--block" type="button" data-action="open-reaction" data-id="${esc(reaction.id)}">
             ${completed ? '反応ノートを見る' : '反応式を組み立てる'} <span class="btn-pop__arrow" aria-hidden="true">→</span>
           </button>
@@ -567,7 +719,7 @@ export function renderReactions() {
           </div>
         </div>
         <div class="problem-card__side">
-          <div class="data-line">TRIALS <b>${attempts}</b></div>
+          <div class="data-line">挑戦 <b>${attempts}</b></div>
           <button class="btn-pop ${solved ? 'btn-pop--ghost' : 'btn-pop--mint'} btn-pop--sm btn-pop--block" type="button" data-action="open-problem" data-id="${esc(problem.id)}">
             ${solved ? '解説を見る' : steps.type ? '生成物の問題へ' : '問題をとく'} <span class="btn-pop__arrow" aria-hidden="true">→</span>
           </button>
@@ -577,7 +729,7 @@ export function renderReactions() {
   }).join('');
 
   const labPanel = `
-    ${noteBlock('LAB NOTE', '<b>生成物カードをドラッグ＆ドロップ、またはタップして枠にセット。</b> 右辺が正しく組み立てられたら、電極クイズに挑戦します。スマートフォンでは、カードをタップしてから枠をタップする方法が便利です。', 'note-block--lab')}
+    ${noteBlock('実験メモ', '<b>生成物カードをドラッグ＆ドロップ、またはタップして枠にセット。</b> 右辺が正しく組み立てられたら、電極クイズに挑戦します。スマートフォンでは、カードをタップしてから枠をタップする方法が便利です。', 'note-block--lab')}
 
     ${secHead('01', '6つの電気分解を完成させる', '関係する元素カードを集めると、理解が深まります')}
 
@@ -587,7 +739,7 @@ export function renderReactions() {
   `;
 
   const quizPanel = `
-    ${noteBlock('QUIZ NOTE', '<b>「反応の種類」→「右辺にできるもの」の2段階。</b> 化合・燃焼・酸化・還元・中和・熱分解のちがいを、反応式を見ながら見分けよう。まちがえても、何度でも挑戦できます。', 'note-block--lab')}
+    ${noteBlock('クイズメモ', '<b>「反応の種類」→「右辺にできるもの」の2段階。</b> 化合・燃焼・酸化・還元・中和・熱分解のちがいを、反応式を見ながら見分けよう。まちがえても、何度でも挑戦できます。', 'note-block--lab')}
 
     ${secHead('02', '反応クイズに挑戦する', `${quizDone} / ${catalog.problems.length} 問クリア`, `
       <span class="sec-head__link">${catalog.problems.length} QUESTIONS</span>
@@ -602,7 +754,7 @@ export function renderReactions() {
     <div class="page-view">
       ${viewHead({
         index: '05',
-        label: 'REACTION LAB / FIELD NOTES',
+        label: '反応ラボ / 記録',
         title: '反応ラボ',
         description: '電気分解は生成物を組み立てて電極をたしかめる。そのほかの反応は、種類と生成物を選ぶ問題で学ぼう。',
         value: `${labDone + quizDone}/${total}`,
@@ -674,12 +826,12 @@ export function renderRoadmap() {
     <div class="page-view">
       ${viewHead({
         index: '03',
-        label: 'ROADMAP / FIELD NOTES',
+        label: 'ロードマップ / 記録',
         title: '発見ロードマップ',
         description: '惑星 → 元素 の知識のつながりを、曲線でたどろう。ノードを選ぶと、関係する道が光ります。'
       })}
 
-      ${noteBlock('MAP NOTE', '<b>道は「材料を混ぜる順番」ではなく、科学の知識のつながり。</b> 惑星を調査し、元素を発見すると、道がミント色に変わります。まだの道も、これからつないでいこう。', 'note-block--map')}
+      ${noteBlock('マップメモ', '<b>道は「材料を混ぜる順番」ではなく、科学の知識のつながり。</b> 惑星を調査し、元素を発見すると、道がミント色に変わります。まだの道も、これからつないでいこう。', 'note-block--map')}
 
       <div class="roadmap-toolbar">
         <span class="roadmap-toolbar__hint">ノードを選ぶと、つながりが光ります</span>
@@ -689,8 +841,8 @@ export function renderRoadmap() {
 
       <div class="roadmap-frame" id="roadmapFrame" tabindex="0" aria-label="発見ロードマップ。横にスクロールできます">
         <div class="roadmap-board" id="roadmapBoard" style="width:${geometry.width}px;height:${geometry.height}px">
-          <span class="board-coord board-coord--n">N / FIELD MAP</span>
-          <span class="board-coord board-coord--e">E / ELEMENTS</span>
+          <span class="board-coord board-coord--n">館内マップ</span>
+          <span class="board-coord board-coord--e">元素</span>
           <span class="board-coord board-coord--s">S / ${geometry.width} × ${geometry.height}</span>
           <svg class="wires" id="roadWires" aria-hidden="true"></svg>
           <div class="roadmap-colhead roadmap-colhead--planet" style="left:8px;width:160px"><span>01 / PLANETS</span><b>惑星をしらべる</b></div>
@@ -701,7 +853,7 @@ export function renderRoadmap() {
 
       <div class="roadmap-info is-empty" id="roadmapInfo">
         <div class="roadmap-info__copy">
-          <span class="roadmap-info__kicker">READOUT</span>
+          <span class="roadmap-info__kicker">読み取り</span>
           <b>ノードを選んでみよう</b>
           <p>惑星・元素のカードをタップすると、ここに説明と次のアクションが表示されます。</p>
         </div>
@@ -715,6 +867,92 @@ export function renderRoadmap() {
       </div>
 
       ${finePrint('惑星から元素が「取り出せる」という意味ではありません。展示で元素を学び、その元素が惑星とどう関係するかを探究する地図です。物質の変化は、反応ラボの電気分解と反応クイズで学びます。')}
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   化合物マップ
+   ========================================================================== */
+function compoundElementNode(element, index) {
+  const position = compoundNodePosition('e', index);
+  const found = isElementFound(element.code);
+  const focused = store.ui.focusedCompound === `e:${element.code}`;
+  return `
+    <button class="compound-node compound-node--element ${found ? 'is-found' : 'is-locked'} ${focused ? 'is-focused' : ''}"
+      type="button" style="left:${position.x}px;top:${position.y}px;--el-color:${esc(element.color)}"
+      data-action="focus-compound-node" data-key="e:${esc(element.code)}"
+      aria-label="${esc(element.code)} ${found ? esc(element.name) : '未発見'}。関係する化合物を表示">
+      <span class="compound-node__symbol">${esc(element.code)}</span>
+      <span class="compound-node__name">${found ? esc(element.name) : '未発見'}</span>
+    </button>
+  `;
+}
+
+function compoundNode(compound, index) {
+  const position = compoundNodePosition('c', index);
+  const unlocked = isCompoundUnlocked(compound);
+  const missing = compoundMissingCount(compound);
+  const focused = store.ui.focusedCompound === `c:${compound.id}`;
+  return `
+    <button class="compound-node compound-node--compound ${unlocked ? 'is-unlocked' : 'is-locked'} ${focused ? 'is-focused' : ''}"
+      type="button" style="left:${position.x}px;top:${position.y}px;--compound-color:${esc(compound.color)}"
+      data-action="focus-compound-node" data-key="c:${esc(compound.id)}"
+      aria-label="${unlocked ? `${esc(compound.name)} ${esc(compound.formula)}` : `未解禁の化合物。あと${missing}こ元素が必要`}">
+      <span class="compound-node__formula">${unlocked ? esc(compound.formula) : '？'}</span>
+      <span class="compound-node__name">${unlocked ? esc(compound.name) : '？？？'}</span>
+      <span class="compound-node__status">${unlocked ? '解禁済み' : `あと${missing}こ`}</span>
+    </button>
+  `;
+}
+
+export function renderCompounds() {
+  const { catalog } = store;
+  const unlocked = unlockedCompoundCount();
+  const elements = catalog.elements.map(compoundElementNode).join('');
+  const compounds = catalog.compounds.map(compoundNode).join('');
+  const focused = store.ui.focusedCompound;
+
+  return `
+    <div class="page-view compounds-view">
+      ${viewHead({
+        index: '06',
+        label: '元素の組み合わせ',
+        title: '化合物マップ',
+        description: '元素が結びついてできる化合物を、地図でたどろう。構成する元素をすべて発見すると、名前・化学式・身近な使用例が読めます。',
+        value: `${unlocked}/${catalog.compounds.length}`,
+        total: '解禁済み'
+      })}
+
+      ${noteBlock('化合物メモ', '<b>元素は、結びつく相手によって別の物質になります。</b> たとえば水素と酸素が結びつくと水 H₂O になります。元素ノードを選ぶと、関係する化合物の線が光ります。', 'note-block--map')}
+
+      <div class="compound-toolbar">
+        <span class="compound-toolbar__hint">ノードを選ぶと、下に説明が出ます</span>
+        <span class="compound-toolbar__scroll">横にスクロールして全体を見る</span>
+        <span class="compound-toolbar__count">${catalog.elements.length + catalog.compounds.length} ノード</span>
+      </div>
+
+      <div class="compound-frame" id="compoundFrame" tabindex="0" aria-label="化合物マップ。横にスクロールできます">
+        <div class="compound-board" id="compoundBoard" style="width:${COMPOUND_GEOMETRY.width}px;height:${COMPOUND_GEOMETRY.height}px">
+          <span class="compound-coord compound-coord--n">元素と化合物の地図</span>
+          <span class="compound-coord compound-coord--s">${COMPOUND_GEOMETRY.width} × ${COMPOUND_GEOMETRY.height}</span>
+          <svg class="compound-wires" id="compoundWires" aria-hidden="true"></svg>
+          <div class="compound-colhead compound-colhead--element" style="left:${COMPOUND_GEOMETRY.element.x}px;width:${COMPOUND_GEOMETRY.element.w}px">
+            <span>元素</span><b>見つけた元素</b>
+          </div>
+          <div class="compound-colhead compound-colhead--compound" style="left:${COMPOUND_GEOMETRY.compound.x}px;width:${COMPOUND_GEOMETRY.compound.w}px">
+            <span>化合物</span><b>元素の組み合わせ</b>
+          </div>
+          ${elements}
+          ${compounds}
+        </div>
+      </div>
+
+      <div class="compound-info ${focused ? '' : 'is-empty'}" id="compoundInfo" aria-live="polite">
+        ${compoundInfoMarkup(focused)}
+      </div>
+
+      ${finePrint('化合物は、構成する元素をすべて発見すると詳細が読めます。元素記号と化学式は、ひらがな表示に切り替えてもそのまま表示されます。')}
     </div>
   `;
 }
@@ -759,7 +997,7 @@ function achievementCards() {
   return entries.map((entry) => `
     <div class="stamp ${entry.done ? 'is-done' : ''}">
       <span class="stamp__mark" aria-hidden="true">${entry.done ? '✓' : entry.mark}</span>
-      <div><b>${esc(entry.title)}</b><small>${entry.done ? 'ACHIEVED / 達成' : esc(entry.sub)}</small></div>
+      <div><b>${esc(entry.title)}</b><small>${entry.done ? '達成済み' : esc(entry.sub)}</small></div>
     </div>
   `).join('');
 }
@@ -774,7 +1012,7 @@ function elementTile(element) {
       <span class="element-tile__symbol">${esc(element.code)}</span>
       <span class="element-tile__name">${found ? esc(element.name) : '？？？'}</span>
       <span class="element-tile__use">${found ? esc(element.uses) : '館内で見つけよう'}</span>
-      <span class="element-tile__category">${found ? esc(element.category) : 'UNKNOWN'}</span>
+      <span class="element-tile__category">${found ? esc(element.category) : '未発見'}</span>
     </button>
   `;
 }
@@ -787,40 +1025,40 @@ export function renderCollection() {
     <div class="page-view">
       ${viewHead({
         index: '06',
-        label: 'ARCHIVE / FIELD NOTES',
+        label: '元素カード帳 / 記録',
         title: '元素カード帳',
         description: '館内で集めた元素カードと、惑星・反応の調査記録をひとつの図鑑にまとめました。未発見のカードも、これからの冒険が待っています。',
         value: `${overall.percent}%`,
-        total: 'TOTAL INDEX / 総合達成度'
+        total: '総合達成度'
       })}
 
       <div class="index-ledger">
         <div class="index-ledger__item">
-          <span class="index-ledger__label">ELEMENTS / 元素カード</span>
+          <span class="index-ledger__label">元素カード</span>
           <b>${state.foundElements.length}<em> / ${catalog.elements.length}</em></b>
           <small>QRから発見したカード</small>
           ${progress(state.foundElements.length, catalog.elements.length, '元素カードの収集率')}
         </div>
         <div class="index-ledger__item">
-          <span class="index-ledger__label">PLANETS / 惑星調査</span>
+          <span class="index-ledger__label">惑星調査</span>
           <b>${state.surveyedPlanets.length}<em> / ${catalog.planets.length}</em></b>
           <small>関連元素から調べた惑星</small>
           ${progress(state.surveyedPlanets.length, catalog.planets.length, '惑星調査の達成率')}
         </div>
         <div class="index-ledger__item">
-          <span class="index-ledger__label">ELECTROLYSIS / 電気分解</span>
+          <span class="index-ledger__label">電気分解</span>
           <b>${state.completedReactions.length}<em> / ${catalog.reactions.length}</em></b>
           <small>反応式を完成させた電気分解</small>
           ${progress(state.completedReactions.length, catalog.reactions.length, '電気分解の達成率')}
         </div>
         <div class="index-ledger__item">
-          <span class="index-ledger__label">REACTION QUIZ / 反応クイズ</span>
+          <span class="index-ledger__label">反応クイズ</span>
           <b>${state.solvedProblems.length}<em> / ${catalog.problems.length}</em></b>
           <small>種類と生成物を答えた反応</small>
           ${progress(state.solvedProblems.length, catalog.problems.length, '反応クイズの達成率')}
         </div>
         <div class="index-ledger__total">
-          <span class="index-ledger__label">TOTAL INDEX</span>
+          <span class="index-ledger__label">総合達成度</span>
           <b>${overall.percent}<em>%</em></b>
           <small>探検達成度</small>
           ${progress(overall.done, overall.total, '総合達成度')}
@@ -843,13 +1081,13 @@ export function renderCollection() {
         <section class="panel">
           <div class="panel__head">
             <h3>学びの記録</h3>
-            <span>${state.stats.attempts} ATTEMPTS / ${state.stats.accuracy}%</span>
+            <span>${state.stats.attempts} 回の挑戦 / 正解率 ${state.stats.accuracy}%</span>
           </div>
           <div class="kind-ledger">
-            <span>EXHIBIT <b>${state.stats.byKind.exhibit.total}</b></span>
-            <span>PLANET <b>${state.stats.byKind.planet.total}</b></span>
-            <span>LAB <b>${state.stats.byKind.reaction.total}</b></span>
-            <span>QUIZ <b>${state.stats.byKind.problem.total}</b></span>
+            <span>展示 <b>${state.stats.byKind.exhibit.total}</b></span>
+            <span>惑星 <b>${state.stats.byKind.planet.total}</b></span>
+            <span>実験 <b>${state.stats.byKind.reaction.total}</b></span>
+            <span>クイズ <b>${state.stats.byKind.problem.total}</b></span>
           </div>
           ${recentAttempts(5)}
         </section>
@@ -857,7 +1095,7 @@ export function renderCollection() {
         <section class="panel">
           <div class="panel__head">
             <h3>図鑑のふやし方</h3>
-            <span>3 STEPS</span>
+            <span>3 ステップ</span>
           </div>
           <ol class="step-list">
             <li><span>01</span><p>館内マップでエリアを見てまわり、QR読み取り所でカメラまたはコード入力からスキャン。</p></li>
@@ -886,11 +1124,14 @@ export function renderElementDetail(code) {
   const planets = store.catalog.planets.filter((planet) => planet.elements.includes(code));
   const reactions = store.catalog.reactions.filter((reaction) => reaction.elements.includes(code));
   const problems = store.catalog.problems.filter((problem) => problem.elements.includes(code));
+  const compounds = (store.catalog.compounds || []).filter((compound) =>
+    compound.elements.some((link) => link.code === code)
+  );
 
   if (!found) {
     return `
       <div class="locked-sheet">
-        <span class="locked-sheet__no">SPECIMEN / ${esc(element.code)}</span>
+        <span class="locked-sheet__no">元素カード / ${esc(element.code)}</span>
         <div class="locked-sheet__glyph" aria-hidden="true">${esc(element.code)}</div>
         <b>まだ発見していない元素です</b>
         <p>${esc(element.name)}（${esc(element.code)}）の情報カードは、館内の展示でQRコードを読み取ると手に入ります。関連する展示を訪ねてみましょう。</p>
@@ -914,12 +1155,12 @@ export function renderElementDetail(code) {
       <figcaption>${esc(element.summary)}</figcaption>
     </figure>
     <div class="specimen-sheet" style="--el-color:${esc(element.color)}">
-      <span class="specimen-sheet__no">SPECIMEN / No.${element.atomicNumber} — ${esc(element.category)}</span>
+      <span class="specimen-sheet__no">元素カード / No.${element.atomicNumber} — ${esc(element.category)}</span>
       <span class="specimen-sheet__symbol" aria-hidden="true">${esc(element.code)}</span>
       <div class="specimen-sheet__meta">
         <h2>${esc(element.name)}</h2>
-        <p>ATOMIC NO. ${element.atomicNumber} / ${esc(element.category)}</p>
-        <span class="status-badge is-done">FOUND / 発見済み</span>
+        <p>原子番号 ${element.atomicNumber} / ${esc(element.category)}</p>
+        <span class="status-badge is-done">発見済み</span>
       </div>
     </div>
     <dl class="data-list">
@@ -930,6 +1171,19 @@ export function renderElementDetail(code) {
       <div><dt>関連する電気分解</dt><dd>${reactions.map((reaction) => `${esc(reaction.name)}（${esc(reaction.leftFormula)}）`).join('・') || '—'}</dd></div>
       <div><dt>関連する反応問題</dt><dd>${problems.map((problem) => esc(problem.title)).join('・') || '—'}</dd></div>
     </dl>
+    <div class="element-compounds">
+      <span class="dossier-kicker">この元素を含む化合物</span>
+      <div class="compound-info__chips">
+        ${compounds.length
+          ? compounds.map((compound) => {
+              const unlocked = isCompoundUnlocked(compound);
+              return unlocked
+                ? `<button class="compound-link" type="button" data-action="open-compound" data-id="${esc(compound.id)}" data-bs-dismiss="modal">${esc(compound.name)} <em>${esc(compound.formula)}</em></button>`
+                : '<span class="compound-link is-locked">？？？</span>';
+            }).join('')
+          : '<span class="compound-info__empty">この元素を含む化合物はありません。</span>'}
+      </div>
+    </div>
     <div class="dossier-actions">
       <button class="btn-pop btn-pop--ghost" type="button" data-view="roadmap" data-bs-dismiss="modal">ロードマップでつながりを見る <span class="btn-pop__arrow" aria-hidden="true">→</span></button>
     </div>

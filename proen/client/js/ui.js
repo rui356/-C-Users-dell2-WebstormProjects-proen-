@@ -1,4 +1,5 @@
 /** 表示ユーティリティ：エスケープ・モーダル・トースト・紙吹雪 */
+import { applyTextMode } from './text.js';
 
 const modalBody = () => document.getElementById('gameModalBody');
 const modalHeader = () => document.getElementById('gameModalHeader');
@@ -81,14 +82,18 @@ export function setModalHeader({ title, kicker = '', subtitle = '', tone = '' })
       ${subtitle ? `<p class="dossier-sub">${esc(subtitle)}</p>` : ''}
     </div>
     <button class="dossier-close" type="button" data-bs-dismiss="modal" aria-label="閉じる">
-      <span>CLOSE</span><b aria-hidden="true">×</b>
+      <span>とじる</span><b aria-hidden="true">×</b>
     </button>
   `;
+  applyTextMode(header);
 }
 
 export function setModalBody(html) {
   const body = modalBody();
-  if (body) body.innerHTML = html;
+  if (body) {
+    body.innerHTML = html;
+    applyTextMode(body);
+  }
 }
 
 export function setModalSize(size = 'lg') {

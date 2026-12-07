@@ -10,8 +10,9 @@ export const store = {
   catalog: null,
   state: null,
   ui: {
-    view: 'museum',
+    view: 'home',
     focusedNode: null,
+    focusedCompound: null,
     collectionFilter: 'all',
     scanExhibitId: null,
     reactionTab: 'lab'
@@ -37,6 +38,10 @@ export const store = {
 
   setFocus(nodeKey) {
     this.ui.focusedNode = nodeKey;
+  },
+
+  setCompoundFocus(nodeKey) {
+    this.ui.focusedCompound = nodeKey;
   },
 
   subscribe(listener) {
@@ -67,6 +72,26 @@ export function reactionOf(id) {
 
 export function problemOf(id) {
   return store.catalog?.problems.find((item) => item.id === id) || null;
+}
+
+export function compoundOf(id) {
+  return store.catalog?.compounds.find((item) => item.id === id) || null;
+}
+
+export function isCompoundUnlocked(compound) {
+  const item = typeof compound === 'string' ? compoundOf(compound) : compound;
+  if (!item || !Array.isArray(item.elements)) return false;
+  return item.elements.every((link) => isElementFound(link.code));
+}
+
+export function unlockedCompoundCount() {
+  return (store.catalog?.compounds || []).filter((item) => isCompoundUnlocked(item)).length;
+}
+
+export function compoundMissingCount(compound) {
+  const item = typeof compound === 'string' ? compoundOf(compound) : compound;
+  if (!item) return 0;
+  return item.elements.filter((link) => !isElementFound(link.code)).length;
 }
 
 export function isElementFound(code) {

@@ -1,44 +1,47 @@
 /** アプリの起動・画面遷移・共通UIの更新。 */
 import { api } from './api.js';
-import { store, isElementFound, overallStats } from './store.js';
+import {
+  store,
+  overallStats,
+  isElementFound,
+  unlockedCompoundCount
+} from './store.js';
 import { initModal, showToast, scrollToStage } from './ui.js';
 import {
+  renderHome,
   renderMuseum,
   renderScan,
   renderPlanets,
   renderReactions,
   renderRoadmap,
-  renderCollection
+  renderCollection,
+  renderCompounds
 } from './views.js';
 import { initRoadmap, bindRoadmapResize } from './roadmap.js';
+import { initCompoundMap, bindCompoundResize } from './compounds.js';
 import { handleAction, initFlows, leaveScanView } from './flows.js';
+import {
+  initTextMode,
+  getTextMode,
+  toggleTextMode,
+  applyTextMode
+} from './text.js';
+import { maybeShowTutorial } from './tutorial.js';
 
 const VIEWS = {
-  museum: { render: renderMuseum, title: '館内で元素を集める' },
-  scan: { render: renderScan, title: 'QR読み取り所' },
+  home: { render: renderHome, title: 'ホーム' },
+  museum: { render: renderMuseum, title: '館内マップ' },
+  scan: { render: renderScan, title: 'QR読み取り' },
   roadmap: { render: renderRoadmap, title: '発見ロードマップ' },
   planets: { render: renderPlanets, title: '惑星図鑑' },
   reactions: { render: renderReactions, title: '反応ラボ' },
-  collection: { render: renderCollection, title: '元素カード帳' }
+  collection: { render: renderCollection, title: '元素カード帳' },
+  compounds: { render: renderCompounds, title: '化合物マップ' }
 };
 
 function viewFromHash() {
   const hash = window.location.hash.replace('#', '');
-  return Object.hasOwn(VIEWS, hash) ? hash : 'museum';
-}
-
-function miniInventoryMarkup() {
-  return store.catalog.elements.map((element) => {
-    const found = isElementFound(element.code);
-    return `
-      <button class="mini-el ${found ? 'is-found' : ''}" type="button" style="--el-color:${element.color}"
-        data-action="open-element" data-code="${element.code}"
-        aria-label="${element.code} ${found ? element.name : '未発見'}。カードを開く">
-        <b>${element.code}</b>
-        <small>${found ? element.name : '？？？'}</small>
-      </button>
-    `;
-  }).join('');
+  return Object.hasOwn(VIEWS, hash) ? hash : 'home';
 }
 
 function renderChrome() {
@@ -55,33 +58,68 @@ function renderChrome() {
   setText('pill-planets', state.surveyedPlanets.length);
   setText('pill-reactions', state.completedReactions.length + state.solvedProblems.length);
   setText('pill-reactions-total', `/ ${catalog.reactions.length + catalog.problems.length}`);
+  setText('pill-compounds', unlockedCompoundCount());
+  setText('pill-compounds-total', `/ ${catalog.compounds.length}`);
   setText('mobile-percent', `${overall.percent}%`);
 
-  const inventory = miniInventoryMarkup();
-  const mini = document.getElementById('mini-inventory');
-  const mobileMini = document.getElementById('mobile-inventory');
-  if (mini) mini.innerHTML = inventory;
-  if (mobileMini) mobileMini.innerHTML = inventory;
-
-  setText('side-element-count', `${state.foundElements.length} / ${catalog.elements.length}`);
-  setText('mobile-element-count', `${state.foundElements.length} / ${catalog.elements.length}`);
-  const fill = document.getElementById('side-progress-fill');
-  if (fill) fill.style.width = `${overall.percent}%`;
-  const bar = document.getElementById('side-progress-bar');
-  if (bar) bar.setAttribute('aria-valuenow', String(overall.percent));
-
-  document.querySelectorAll('.game-nav__item[data-view]').forEach((button) => {
-    const active = button.dataset.view === ui.view;
+  document.querySelectorAll('[data-nav]').forEach((button) => {
+    const active = button.dataset.nav === ui.view;
     button.classList.toggle('is-active', active);
     if (active) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
-  document.querySelectorAll('.mobile-nav button[data-view]').forEach((button) => {
-    const active = button.dataset.view === ui.view;
+
+  const modeButton = document.querySelector('[data-action="toggle-text-mode"]');
+  if (modeButton) {
+    const kana = getTextMode() === 'kana';
+    modeButton.textContent = kana ? '漢' : 'あ';
+    modeButton.setAttribute('aria-pressed', String(kana));
+    modeButton.setAttribute('aria-label', kana ? 'ふつうの表記に切り替える' : 'ひらがな表記に切り替える');
+    modeButton.setAttribute('title', kana ? 'ふつうの表記に切り替える' : 'ひらがな表記に切り替える');
+  }
+
+  document.querySelectorAll('[data-menu-mode]').forEach((button) => {
+    const active = button.dataset.menuMode === getTextMode();
     button.classList.toggle('is-active', active);
-    if (active) button.setAttribute('aria-current', 'page');
-    else button.removeAttribute('aria-current');
+    button.setAttribute('aria-pressed', String(active));
   });
+}
+
+/* ==========================================================================
+   ヘッダーのメニュー
+   ========================================================================== */
+const headerMenu = () => document.getElementById('headerMenu');
+const menuToggle = () => document.querySelector('[data-action="toggle-menu"]');
+
+function setMenuOpen(open) {
+  const panel = headerMenu();
+  const toggle = menuToggle();
+  if (!panel || !toggle) return;
+  panel.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.classList.toggle('is-active', open);
+  if (open) {
+    panel.querySelector('button')?.focus();
+  } else {
+    toggle.focus();
+  }
+}
+
+function closeHeaderMenu({ restoreFocus = false } = {}) {
+  const panel = headerMenu();
+  if (!panel || panel.hidden) return;
+  panel.hidden = true;
+  const toggle = menuToggle();
+  toggle?.setAttribute('aria-expanded', 'false');
+  toggle?.classList.remove('is-active');
+  if (restoreFocus) toggle?.focus();
+}
+
+function toggleHeaderMenu() {
+  const panel = headerMenu();
+  if (!panel) return;
+  if (panel.hidden) setMenuOpen(true);
+  else closeHeaderMenu({ restoreFocus: true });
 }
 
 let activeView = null;
@@ -94,7 +132,7 @@ function renderView() {
   if (activeView && activeView !== view && activeView === 'scan') {
     leaveScanView();
   }
-  const definition = VIEWS[view] || VIEWS.museum;
+  const definition = VIEWS[view] || VIEWS.home;
   root.innerHTML = definition.render();
   document.title = `${definition.title}｜元素たんけん`;
   activeView = view;
@@ -102,28 +140,29 @@ function renderView() {
   if (view === 'roadmap') {
     requestAnimationFrame(() => initRoadmap());
   }
+  if (view === 'compounds') {
+    requestAnimationFrame(() => initCompoundMap());
+  }
+  if (getTextMode() === 'kana') {
+    applyTextMode(root);
+  }
 }
 
 function renderAll() {
   renderChrome();
   renderView();
-}
-
-function hideOffcanvas() {
-  const offcanvas = document.getElementById('mobileMenu');
-  if (!offcanvas) return;
-  window.bootstrap?.Offcanvas.getInstance(offcanvas)?.hide();
+  // ひらがな表示をやめたときも、ヘッダーなど静的な文言を元に戻します。
+  applyTextMode(document);
 }
 
 function navigate(view, { updateHash = true, scroll = true } = {}) {
   if (!Object.hasOwn(VIEWS, view)) return;
-  hideOffcanvas();
   if (store.ui.view !== view) {
     store.ui.view = view;
     store.notify();
   }
   if (updateHash) {
-    const hash = view === 'museum' ? window.location.pathname + window.location.search : `#${view}`;
+    const hash = view === 'home' ? window.location.pathname + window.location.search : `#${view}`;
     history.replaceState(null, '', hash);
   }
   if (scroll) {
@@ -133,9 +172,20 @@ function navigate(view, { updateHash = true, scroll = true } = {}) {
 
 function bindNavigation() {
   document.addEventListener('click', (event) => {
+    const menuAction = event.target.closest('[data-action="toggle-menu"], [data-action="close-menu"]');
+    if (menuAction) {
+      event.preventDefault();
+      if (menuAction.dataset.action === 'toggle-menu') toggleHeaderMenu();
+      else closeHeaderMenu({ restoreFocus: true });
+      return;
+    }
+
+    if (!event.target.closest('#headerMenu')) closeHeaderMenu();
+
     const viewButton = event.target.closest('[data-view]');
     if (viewButton) {
       event.preventDefault();
+      if (viewButton.closest('#headerMenu')) closeHeaderMenu();
       navigate(viewButton.dataset.view);
       return;
     }
@@ -143,7 +193,7 @@ function bindNavigation() {
     const actionButton = event.target.closest('[data-action]');
     if (actionButton) {
       event.preventDefault();
-      hideOffcanvas();
+      if (actionButton.closest('#headerMenu')) closeHeaderMenu();
       Promise.resolve(handleAction(actionButton.dataset.action, actionButton)).catch((error) => {
         console.error(error);
         showToast(error.message || '操作に失敗しました。もう一度お試しください。', 'error');
@@ -151,7 +201,15 @@ function bindNavigation() {
     }
   });
 
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (!headerMenu() || headerMenu().hidden) return;
+    event.preventDefault();
+    closeHeaderMenu({ restoreFocus: true });
+  });
+
   window.addEventListener('hashchange', () => {
+    closeHeaderMenu();
     navigate(viewFromHash(), { updateHash: false, scroll: true });
   });
 }
@@ -170,20 +228,23 @@ function showBootError(error) {
 }
 
 async function boot() {
+  initTextMode();
   store.ui.view = viewFromHash();
   initModal();
   initFlows();
   bindNavigation();
   bindRoadmapResize();
+  bindCompoundResize();
   store.subscribe(renderAll);
 
   try {
     const data = await api.bootstrap();
     store.setBootstrap(data);
     document.getElementById('app-loading')?.remove();
-    if (store.ui.view !== 'museum') {
+    if (store.ui.view !== 'home') {
       requestAnimationFrame(scrollToStage);
     }
+    maybeShowTutorial();
   } catch (error) {
     console.error(error);
     showBootError(error);

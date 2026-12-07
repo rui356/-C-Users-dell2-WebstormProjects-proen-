@@ -5,7 +5,7 @@
 const fs = require('fs');
 const Database = require('better-sqlite3');
 const { DATA_DIR, DB_FILE } = require('./config');
-const { elements, exhibits, planets, reactions, problems } = require('./data/seed');
+const { elements, exhibits, planets, reactions, problems, compounds } = require('./data/seed');
 
 let db;
 
@@ -114,6 +114,24 @@ CREATE TABLE IF NOT EXISTS problem_results (
   product_correct INTEGER NOT NULL DEFAULT 0,
   attempts INTEGER NOT NULL DEFAULT 0,
   completed_at INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS compounds (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  formula TEXT NOT NULL,
+  color TEXT NOT NULL,
+  description TEXT NOT NULL,
+  uses TEXT NOT NULL,
+  trivia TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS compound_elements (
+  compound_id TEXT NOT NULL REFERENCES compounds(id) ON DELETE CASCADE,
+  element_code TEXT NOT NULL REFERENCES elements(code) ON DELETE CASCADE,
+  quantity INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (compound_id, element_code)
 );
 
 CREATE TABLE IF NOT EXISTS scans (
@@ -232,6 +250,15 @@ function seedCatalog(connection) {
       sort_order = excluded.sort_order
   `);
 
+  const upsertCompound = connection.prepare(`
+    INSERT INTO compounds (id, name, formula, color, description, uses, trivia, sort_order)
+    VALUES (@id, @name, @formula, @color, @description, @uses, @trivia, @sortOrder)
+    ON CONFLICT(id) DO UPDATE SET
+      name = excluded.name, formula = excluded.formula, color = excluded.color,
+      description = excluded.description, uses = excluded.uses,
+      trivia = excluded.trivia, sort_order = excluded.sort_order
+  `);
+
   const run = connection.transaction(() => {
     elements.forEach((item) => upsertElement.run(item));
     exhibits.forEach((item, index) => {
@@ -293,12 +320,25 @@ function seedCatalog(connection) {
         sortOrder: index
       });
     });
+    compounds.forEach((item, index) => {
+      upsertCompound.run({
+        id: item.id,
+        name: item.name,
+        formula: item.formula,
+        color: item.color,
+        description: item.description,
+        uses: item.uses,
+        trivia: item.trivia,
+        sortOrder: index
+      });
+    });
 
     // 関係テーブルはシードを正として毎回作り直します（進捗には影響しません）。
     connection.prepare('DELETE FROM exhibit_elements').run();
     connection.prepare('DELETE FROM planet_elements').run();
     connection.prepare('DELETE FROM reaction_elements').run();
     connection.prepare('DELETE FROM problem_elements').run();
+    connection.prepare('DELETE FROM compound_elements').run();
 
     const linkExhibit = connection.prepare(
       'INSERT INTO exhibit_elements (exhibit_id, element_code) VALUES (?, ?)'
@@ -312,6 +352,9 @@ function seedCatalog(connection) {
     const linkProblem = connection.prepare(
       'INSERT INTO problem_elements (problem_id, element_code) VALUES (?, ?)'
     );
+    const linkCompound = connection.prepare(
+      'INSERT INTO compound_elements (compound_id, element_code, quantity) VALUES (?, ?, ?)'
+    );
 
     exhibits.forEach((item) => item.elements.forEach((code) => linkExhibit.run(item.id, code)));
     planets.forEach((item) => item.elements.forEach((code) => linkPlanet.run(item.id, code)));
@@ -324,6 +367,9 @@ function seedCatalog(connection) {
       });
     });
     problems.forEach((item) => item.elements.forEach((code) => linkProblem.run(item.id, code)));
+    compounds.forEach((item) => {
+      item.elements.forEach((link) => linkCompound.run(item.id, link.code, link.quantity));
+    });
   });
 
   run();

@@ -1,4 +1,4 @@
-/** QRスキャン・展示クイズ・惑星調査・電気分解ビルダーなど、操作フロー全般。 */
+﻿/** QRスキャン・展示クイズ・惑星調査・電気分解ビルダーなど、操作フロー全般。 */
 import { api } from './api.js';
 import {
   store,
@@ -26,6 +26,15 @@ import {
 import { renderElementDetail, elementArtUrl } from './views.js';
 import { initDnd } from './dnd.js';
 import { focusNode } from './roadmap.js';
+import { focusCompoundNode } from './compounds.js';
+import { setTextMode, toggleTextMode } from './text.js';
+import {
+  openTutorial,
+  closeTutorial,
+  nextTutorial,
+  prevTutorial,
+  skipTutorial
+} from './tutorial.js';
 
 const scanFlow = {
   exhibitId: null,
@@ -252,7 +261,7 @@ function openScanQuiz() {
   if (!exhibit) return;
   openModal({
     title: `${exhibit.title} クイズ`,
-    kicker: 'QR SCAN / STEP 2',
+    kicker: 'QR読み取り / ステップ2',
     subtitle: exhibit.place,
     tone: 'sky',
     size: 'lg',
@@ -268,7 +277,7 @@ function scanResultBody(exhibit, result) {
       <div class="award-card" style="--el-color:${esc(element?.color || '#e0a63c')}">
         <img src="${elementArtUrl(code)}" alt="" loading="lazy">
         <b>${esc(code)}</b>
-        <small>${newly.has(code) ? 'NEW / ' : ''}${esc(element?.name || '')}</small>
+        <small>${newly.has(code) ? '新規 / ' : ''}${esc(element?.name || '')}</small>
       </div>
     `;
   }).join('');
@@ -292,7 +301,7 @@ function paintScanResult(result) {
   if (!exhibit) return;
   setModalHeader({
     title: '元素を発見',
-    kicker: 'DISCOVERY COMPLETE',
+    kicker: '発見完了',
     subtitle: `${exhibit.title}の調査完了`,
     tone: 'stars'
   });
@@ -412,7 +421,7 @@ export function openPlanetFlow(planetId) {
 
   openModal({
     title: `${planet.name}を調査`,
-    kicker: 'PLANET RESEARCH',
+    kicker: '惑星調査',
     subtitle: surveyed ? '調査済みの惑星ノート' : found === 0 ? '元素カードを集めよう' : 'クイズに挑戦しよう',
     tone: 'sky',
     size: 'lg',
@@ -439,7 +448,7 @@ async function answerPlanet(button, index) {
     confetti();
     openModal({
       title: '惑星の調査完了',
-      kicker: 'PLANET COMPLETE',
+      kicker: '惑星調査完了',
       subtitle: `${planet.name}の調査ノート`,
       tone: 'stars',
       size: 'lg',
@@ -587,7 +596,7 @@ function paintReaction() {
   if (reactionFlow.quizStep) {
     setModalHeader({
       title: `${reaction.name} 電極クイズ`,
-      kicker: 'ELECTROLYSIS LAB / STEP 2',
+      kicker: '電気分解ラボ / ステップ2',
       subtitle: '右辺は完成！最後に電極で起こる反応をたしかめよう',
       tone: 'mint'
     });
@@ -598,7 +607,7 @@ function paintReaction() {
   if (isReactionCompleted(reaction.id) && !reactionFlow.forceBuild) {
     setModalHeader({
       title: `${reaction.name}`,
-      kicker: 'ELECTROLYSIS NOTE',
+      kicker: '電気分解メモ',
       subtitle: `${reaction.leftFormula}｜完成済みの反応ノート`,
       tone: 'mint'
     });
@@ -608,7 +617,7 @@ function paintReaction() {
 
   setModalHeader({
     title: `${reaction.name}`,
-    kicker: 'ELECTROLYSIS LAB / STEP 1',
+    kicker: '電気分解ラボ / ステップ1',
     subtitle: `${reaction.leftFormula}｜右辺の生成物を組み立てる`,
     tone: 'mint'
   });
@@ -632,7 +641,7 @@ export function openReactionFlow(reactionId) {
   }
   openModal({
     title: `${reaction.name}`,
-    kicker: 'ELECTROLYSIS LAB',
+    kicker: '電気分解ラボ',
     subtitle: reaction.leftFormula,
     tone: 'mint',
     size: 'lg',
@@ -722,7 +731,7 @@ async function answerReaction(button, index) {
     confetti();
     openModal({
       title: '電気分解を完成',
-      kicker: 'ELECTROLYSIS MASTERED',
+      kicker: '電気分解マスター',
       subtitle: `${reaction.leftFormula}｜${reaction.name}`,
       tone: 'stars',
       size: 'lg',
@@ -815,7 +824,7 @@ function paintProblem() {
   if (isProblemSolved(problem.id) && !problemFlow.retry) {
     setModalHeader({
       title: `${problem.title}`,
-      kicker: 'REACTION QUIZ / SOLVED',
+      kicker: '反応クイズ / 正解',
       subtitle: `${problem.leftFormula}｜解決済みの反応ノート`,
       tone: 'mint'
     });
@@ -849,7 +858,7 @@ export function openProblemFlow(problemId) {
   }
   openModal({
     title: problem.title,
-    kicker: 'REACTION QUIZ',
+    kicker: '反応クイズ',
     subtitle: problem.leftFormula,
     tone: 'mint',
     size: 'lg',
@@ -901,7 +910,7 @@ export function openElementFlow(code) {
   const found = isElementFound(code);
   openModal({
     title: found ? `${element.code}｜${element.name}` : `${element.code}｜未発見の元素`,
-    kicker: 'ELEMENT CARD',
+    kicker: '元素カード',
     subtitle: found ? `${element.category}｜原子番号 ${element.atomicNumber}` : '館内で情報カードを探そう',
     tone: found ? 'sky' : '',
     size: 'lg',
@@ -910,11 +919,10 @@ export function openElementFlow(code) {
 }
 
 export function openResetFlow() {
-  window.bootstrap?.Offcanvas.getInstance(document.getElementById('mobileMenu'))?.hide();
   const { state, catalog } = store;
   openModal({
     title: '進捗をリセットしますか？',
-    kicker: 'RESET PROGRESS',
+    kicker: '記録のリセット',
     subtitle: 'この操作は取り消せません',
     size: 'md',
     body: `
@@ -953,6 +961,36 @@ async function confirmReset(button) {
    ========================================================================== */
 export async function handleAction(action, element) {
   switch (action) {
+    case 'toggle-text-mode': {
+      const mode = toggleTextMode();
+      store.notify();
+      showToast(mode === 'kana' ? 'ひらがな表示に切り替えました。' : 'ふつうの表示に戻しました。', 'success');
+      break;
+    }
+    case 'set-text-mode': {
+      const mode = setTextMode(element.dataset.mode);
+      store.notify();
+      showToast(mode === 'kana' ? 'ひらがな表示に切り替えました。' : 'ふつうの表示に戻しました。', 'success');
+      break;
+    }
+    case 'open-tutorial':
+      openTutorial();
+      break;
+    case 'tutorial-next':
+      nextTutorial();
+      break;
+    case 'tutorial-prev':
+      prevTutorial();
+      break;
+    case 'tutorial-skip':
+      skipTutorial();
+      break;
+    case 'tutorial-close':
+      closeTutorial();
+      break;
+    case 'focus-compound-node':
+      focusCompoundNode(element.dataset.key);
+      break;
     case 'open-scan':
       openScanView(element.dataset.exhibit || null);
       break;
@@ -1019,6 +1057,11 @@ export async function handleAction(action, element) {
       break;
     case 'open-element':
       openElementFlow(element.dataset.code);
+      break;
+    case 'open-compound':
+      store.setCompoundFocus(`c:${element.dataset.id}`);
+      if (store.ui.view === 'compounds') store.notify();
+      else window.location.hash = '#compounds';
       break;
     case 'focus-node':
       focusNode(element.dataset.key);

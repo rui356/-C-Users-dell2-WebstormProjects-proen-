@@ -46,13 +46,16 @@ client/                 フロントエンド（静的配信）
     views.js            各ビューの描画
     flows.js            QR・クイズ・惑星・電解ビルダーのフロー
     roadmap.js          SVG ロードマップ描画
+    compounds.js        化合物マップ描画・フォーカス
+    text.js             ふつう／ひらがな表示の切り替え
+    tutorial.js         初回チュートリアル
     dnd.js              ドラッグ＆ドロップ（Pointer Events）
     ui.js               トースト・モーダル等の小物
 server/                 バックエンド（CommonJS）
   app.js                Express エントリポイント
   config.js             パス設定
   db.js                 SQLite 接続・スキーマ・シード投入
-  data/seed.js          図鑑データ（元素・展示・惑星・電気分解）
+  data/seed.js          図鑑データ（元素・展示・惑星・電気分解・化合物）
   lib/api-error.js
   routes/api.js         REST API
   services/museum-service.js  図鑑取得・スキャン・回答処理・リセット
@@ -102,7 +105,7 @@ Bootstrap / jsQR は `node_modules` から `/vendor/bootstrap`・`/vendor/jsqr` 
 ## 変更時のチェックリスト
 
 1. `npm start` で起動し、`/api/health` が 200 を返すことを確認。
-2. 5 つのビュー（館内・ロードマップ・惑星・電解・カード帳）をデスクトップ幅で確認。
+2. 各ビュー（ホーム・館内・ロードマップ・惑星・電解・カード帳・化合物）とヘッダーメニューをデスクトップ幅で確認。
 3. 390px 幅で横スクロールが発生しないこと、モーダルが画面内に収まることを確認。
 4. QRコードの手動入力 → 展示クイズ、電気分解ビルダーのドラッグ＆ドロップと電極クイズを確認。
 5. ブラウザのコンソールエラーがないこと（`npm run qr` 後にQR画像が表示されることも確認）。

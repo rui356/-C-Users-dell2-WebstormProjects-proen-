@@ -529,4 +529,143 @@ const problems = [
   }
 ];
 
-module.exports = { elements, exhibits, planets, reactions, problems };
+/**
+ * 化合物マップ用のデータ。
+ * elements は構成する元素と、その個数（化学式の係数）を表します。
+ * 構成元素をすべて発見すると、化合物の詳細が読めるようになります。
+ */
+const compounds = [
+  {
+    id: 'water',
+    name: '水',
+    formula: 'H₂O',
+    color: '#7fd8ff',
+    description: '水素と酸素が結びついてできる、いちばん身近な化合物。',
+    uses: '飲み水 / 川・海 / 雨',
+    trivia: '水素と酸素が2:1の割合で結びついています。生命に欠かせない物質です。',
+    elements: [
+      { code: 'H', quantity: 2 },
+      { code: 'O', quantity: 1 }
+    ]
+  },
+  {
+    id: 'carbon-dioxide',
+    name: '二酸化炭素',
+    formula: 'CO₂',
+    color: '#9aa6c8',
+    description: '炭素が酸素と結びついてできる気体。',
+    uses: '炭酸飲料 / 植物の光合成 / ドライアイス',
+    trivia: '空気中に約0.04%含まれ、地球の温暖化にも関係しています。',
+    elements: [
+      { code: 'C', quantity: 1 },
+      { code: 'O', quantity: 2 }
+    ]
+  },
+  {
+    id: 'salt',
+    name: '食塩',
+    formula: 'NaCl',
+    color: '#ffb3c7',
+    description: 'ナトリウムと塩素が結びついてできる白い結晶。',
+    uses: '料理の塩 / 海水 / 保存料',
+    trivia: '塩素は有毒ですが、ナトリウムと結びつくと身近な食塩になります。',
+    elements: [
+      { code: 'Na', quantity: 1 },
+      { code: 'Cl', quantity: 1 }
+    ]
+  },
+  {
+    id: 'iron-oxide',
+    name: '酸化鉄',
+    formula: 'Fe₂O₃',
+    color: '#f2a77d',
+    description: '鉄が酸素と結びついてできる赤さび。',
+    uses: '赤い土 / 顔料 / 鉄の製錬',
+    trivia: '火星の赤い色も、酸化鉄によるものです。',
+    elements: [
+      { code: 'Fe', quantity: 2 },
+      { code: 'O', quantity: 3 }
+    ]
+  },
+  {
+    id: 'silica',
+    name: '二酸化ケイ素',
+    formula: 'SiO₂',
+    color: '#ffd479',
+    description: 'ケイ素と酸素からできる、砂や石英の主成分。',
+    uses: '砂 / ガラス / 石英',
+    trivia: '砂浜の多くは二酸化ケイ素でできています。',
+    elements: [
+      { code: 'Si', quantity: 1 },
+      { code: 'O', quantity: 2 }
+    ]
+  },
+  {
+    id: 'magnesium-oxide',
+    name: '酸化マグネシウム',
+    formula: 'MgO',
+    color: '#b9e48b',
+    description: 'マグネシウムが酸素と結びついてできる白い粉。',
+    uses: '耐火材 / 胃薬の原料 / 肥料',
+    trivia: 'マグネシウムを燃やすと、まぶしい白い光とともにできます。',
+    elements: [
+      { code: 'Mg', quantity: 1 },
+      { code: 'O', quantity: 1 }
+    ]
+  },
+  {
+    id: 'ammonia',
+    name: 'アンモニア',
+    formula: 'NH₃',
+    color: '#b8c6ff',
+    description: '窒素と水素からできる、刺激臭のある気体。',
+    uses: '肥料 / 冷媒 / 洗剤',
+    trivia: '工業的には高温・高圧で、窒素と水素からつくられます。',
+    elements: [
+      { code: 'N', quantity: 1 },
+      { code: 'H', quantity: 3 }
+    ]
+  },
+  {
+    id: 'methane',
+    name: 'メタン',
+    formula: 'CH₄',
+    color: '#8fb3cc',
+    description: '炭素と水素からできる、天然ガスの主成分。',
+    uses: '都市ガス / 天然ガス / 燃料',
+    trivia: 'メタンが燃えると、二酸化炭素と水ができます。',
+    elements: [
+      { code: 'C', quantity: 1 },
+      { code: 'H', quantity: 4 }
+    ]
+  },
+  {
+    id: 'hydrogen-chloride',
+    name: '塩化水素',
+    formula: 'HCl',
+    color: '#a7e0a1',
+    description: '水素と塩素からできる気体。水に溶けると塩酸になります。',
+    uses: '塩酸 / 胃酸 / 金属の洗浄',
+    trivia: '塩酸は強い酸性で、金属と反応して水素を発生します。',
+    elements: [
+      { code: 'H', quantity: 1 },
+      { code: 'Cl', quantity: 1 }
+    ]
+  },
+  {
+    id: 'sodium-hydroxide',
+    name: '水酸化ナトリウム',
+    formula: 'NaOH',
+    color: '#ffd479',
+    description: 'ナトリウム・酸素・水素からできる強アルカリ。',
+    uses: '石けん / 紙づくり / 食品添加物',
+    trivia: '水に溶かすと強いアルカリ性を示し、酸を中和します。',
+    elements: [
+      { code: 'Na', quantity: 1 },
+      { code: 'O', quantity: 1 },
+      { code: 'H', quantity: 1 }
+    ]
+  }
+];
+
+module.exports = { elements, exhibits, planets, reactions, problems, compounds };

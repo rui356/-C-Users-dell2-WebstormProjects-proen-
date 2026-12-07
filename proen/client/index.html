@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>元素観測所｜元素たんけん</title>
-  <meta name="description" content="奥州宇宙遊学館をモデルにした学習ゲーム。館内のQRコードから元素カードを集め、惑星と反応のひみつを調べます。">
+  <title>元素ちょーさ｜元素観測所</title>
+  <meta name="description" content="奥州宇宙遊学館をモデルにした学習ゲーム。館内のQRコードから元素カードを集め、惑星・反応・化合物のひみつを調べます。">
   <meta name="theme-color" content="#0c0b09">
   <meta name="color-scheme" content="dark">
 
@@ -21,102 +21,86 @@
   <a class="skip-link" href="#main-content">本文へスキップ</a>
 
   <header class="masthead">
-    <button class="brand" type="button" data-view="museum" aria-label="館内マップへ戻る">
+    <button class="brand" type="button" data-view="home" aria-label="ホームへ戻る">
       <span class="brand__seal" aria-hidden="true">元</span>
       <span class="brand__text">
         <b>元素たんけん</b>
-        <small>ELEMENT OBSERVATORY / FIELD NOTES</small>
+        <small>元素観測所</small>
       </span>
     </button>
 
-    <div class="masthead__readouts d-none d-md-flex" aria-label="収集状況">
+    <div class="masthead__readouts d-none d-lg-flex" aria-label="収集状況">
       <div class="readout">
-        <span class="readout__label">ELEMENTS</span>
+        <span class="readout__label">元素</span>
         <b><span id="pill-elements">0</span><em>/10</em></b>
       </div>
       <div class="readout">
-        <span class="readout__label">PLANETS</span>
+        <span class="readout__label">惑星</span>
         <b><span id="pill-planets">0</span><em>/8</em></b>
       </div>
       <div class="readout">
-        <span class="readout__label">REACTIONS</span>
+        <span class="readout__label">反応</span>
         <b><span id="pill-reactions">0</span><em id="pill-reactions-total">/ 14</em></b>
+      </div>
+      <div class="readout">
+        <span class="readout__label">化合物</span>
+        <b><span id="pill-compounds">0</span><em id="pill-compounds-total">/ 10</em></b>
       </div>
     </div>
 
     <div class="masthead__actions">
-      <span class="masthead__percent">
+      <span class="masthead__percent d-none d-sm-flex">
         <b id="mobile-percent">0%</b>
-        <small>INDEXED</small>
+        <small>達成度</small>
       </span>
-      <button class="masthead__btn d-none d-sm-inline-flex" type="button" data-view="collection">
-        図鑑 <span aria-hidden="true">→</span>
+      <button class="masthead__qr" type="button" data-view="scan" data-nav="scan" aria-label="QRコードを読み取る">
+        <span class="masthead__qr-icon" aria-hidden="true">▣</span>
+        <span>QR</span>
       </button>
-      <button class="masthead__btn masthead__btn--menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="メニューをひらく">
-        MENU
-      </button>
+      <button class="masthead__btn masthead__btn--mode" type="button" data-action="toggle-text-mode" aria-pressed="false" aria-label="ひらがな表記に切り替える" title="ひらがな表記に切り替える">あ</button>
+      <button class="masthead__btn masthead__btn--menu" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="headerMenu" aria-label="メニューを開く">メニュー</button>
+    </div>
+
+    <div class="header-menu" id="headerMenu" hidden aria-label="メニュー">
+      <div class="header-menu__head">
+        <b>メニュー</b>
+        <button class="header-menu__close" type="button" data-action="close-menu" aria-label="メニューを閉じる">×</button>
+      </div>
+
+      <div class="header-menu__grid">
+        <div class="header-menu__group" aria-label="たんけん">
+          <span class="header-menu__label">たんけん</span>
+          <button type="button" data-view="museum" data-menu-close>館内マップ</button>
+          <button type="button" data-view="roadmap" data-menu-close>発見ロードマップ</button>
+          <button type="button" data-view="compounds" data-menu-close>化合物マップ</button>
+        </div>
+
+        <div class="header-menu__group" aria-label="まなび">
+          <span class="header-menu__label">まなび</span>
+          <button type="button" data-view="planets" data-menu-close>惑星図鑑</button>
+          <button type="button" data-view="reactions" data-menu-close>反応ラボ</button>
+          <button type="button" data-view="collection" data-menu-close>元素カード帳</button>
+        </div>
+      </div>
+
+      <div class="header-menu__group header-menu__group--settings" aria-label="設定">
+        <span class="header-menu__label">設定</span>
+        <div class="header-menu__mode">
+          <span>表示</span>
+          <button type="button" data-action="set-text-mode" data-mode="normal" data-menu-mode="normal" aria-pressed="true">ふつう</button>
+          <button type="button" data-action="set-text-mode" data-mode="kana" data-menu-mode="kana" aria-pressed="false">ひらがな</button>
+        </div>
+        <button type="button" data-action="open-tutorial">チュートリアルを見る</button>
+        <button type="button" data-action="reset" data-tone="danger">記録をリセット</button>
+      </div>
     </div>
   </header>
 
   <div class="app-shell">
-    <aside class="rail d-none d-lg-flex" aria-label="ゲームメニュー">
-      <p class="rail__cap">MUSEUM<br>INDEX</p>
-
-      <nav class="game-nav game-nav--rail">
-        <button class="game-nav__item" type="button" data-view="museum">
-          <span class="game-nav__num">01</span>
-          <span class="game-nav__jp">館内</span>
-          <span class="game-nav__en">MUSEUM</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="scan">
-          <span class="game-nav__num">02</span>
-          <span class="game-nav__jp">QR</span>
-          <span class="game-nav__en">SCANNER</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="roadmap">
-          <span class="game-nav__num">03</span>
-          <span class="game-nav__jp">地図</span>
-          <span class="game-nav__en">ROADMAP</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="planets">
-          <span class="game-nav__num">04</span>
-          <span class="game-nav__jp">惑星</span>
-          <span class="game-nav__en">PLANETS</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="reactions">
-          <span class="game-nav__num">05</span>
-          <span class="game-nav__jp">反応</span>
-          <span class="game-nav__en">REACTION LAB</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="collection">
-          <span class="game-nav__num">06</span>
-          <span class="game-nav__jp">図鑑</span>
-          <span class="game-nav__en">ARCHIVE</span>
-        </button>
-      </nav>
-
-      <div class="rail__foot">
-        <div class="rail__drawer">
-          <div class="rail__drawer-head">
-            <span>SPECIMENS</span>
-            <b id="side-element-count">0 / 10</b>
-          </div>
-          <div class="mini-inventory" id="mini-inventory" aria-live="polite"></div>
-        </div>
-        <div class="rail__progress">
-          <span>COLLECTION INDEX</span>
-          <div class="progress-track" id="side-progress-bar" role="progressbar" aria-label="図鑑の達成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <i id="side-progress-fill"></i>
-          </div>
-        </div>
-        <button class="rail__reset" type="button" data-action="reset">RESET LOG</button>
-      </div>
-    </aside>
-
     <main class="game-stage" id="main-content">
       <div class="app-loading" id="app-loading" role="status" aria-live="polite">
         <span class="app-loading__cross" aria-hidden="true"></span>
-        <p>MUSEUM INITIALIZING<span class="app-loading__cursor" aria-hidden="true">_</span></p>
+        <p>よみこみ中<span class="app-loading__cursor" aria-hidden="true">_</span></p>
       </div>
       <div id="view-root" aria-live="polite"></div>
     </main>
@@ -124,74 +108,11 @@
 
   <footer class="colophon">
     <div class="colophon__inner">
-      <p class="colophon__mark">元素たんけん <span>— ELEMENT OBSERVATORY</span></p>
+      <p class="colophon__mark">元素たんけん <span>元素観測所</span></p>
       <p class="colophon__note">奥州宇宙遊学館をモデルにした学習用デモです。館内のQR配置は実在のものとは異なります。</p>
-      <p class="colophon__meta">FIELD NOTES / NO.001 / 2026</p>
+      <p class="colophon__meta">学びのフィールドノート / 2026</p>
     </div>
   </footer>
-
-  <nav class="mobile-nav d-lg-none" aria-label="モバイルメニュー">
-    <button type="button" data-view="museum"><span class="mobile-nav__num">01</span><span>館内</span></button>
-    <button type="button" data-view="scan"><span class="mobile-nav__num">02</span><span>QR</span></button>
-    <button type="button" data-view="roadmap"><span class="mobile-nav__num">03</span><span>地図</span></button>
-    <button type="button" data-view="planets"><span class="mobile-nav__num">04</span><span>惑星</span></button>
-    <button type="button" data-view="reactions"><span class="mobile-nav__num">05</span><span>反応</span></button>
-    <button type="button" data-view="collection"><span class="mobile-nav__num">06</span><span>図鑑</span></button>
-  </nav>
-
-  <div class="offcanvas offcanvas-start mobile-menu" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
-    <div class="offcanvas-header">
-      <div>
-        <span class="mobile-menu__kicker">MUSEUM INDEX</span>
-        <h2 class="offcanvas-title" id="mobileMenuLabel">館内索引</h2>
-      </div>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="メニューを閉じる"></button>
-    </div>
-    <div class="offcanvas-body">
-      <nav class="game-nav game-nav--drawer">
-        <button class="game-nav__item" type="button" data-view="museum">
-          <span class="game-nav__num">01</span>
-          <span class="game-nav__copy"><b>館内で元素を集める</b><small>MUSEUM / 展示エリアを見てまわる</small></span>
-          <span class="game-nav__arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="scan">
-          <span class="game-nav__num">02</span>
-          <span class="game-nav__copy"><b>QR読み取り所</b><small>SCANNER / カメラとコード入力</small></span>
-          <span class="game-nav__arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="roadmap">
-          <span class="game-nav__num">03</span>
-          <span class="game-nav__copy"><b>発見ロードマップ</b><small>ROADMAP / 惑星と元素のつながり</small></span>
-          <span class="game-nav__arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="planets">
-          <span class="game-nav__num">04</span>
-          <span class="game-nav__copy"><b>惑星図鑑</b><small>PLANETS / 8つの惑星を調査</small></span>
-          <span class="game-nav__arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="reactions">
-          <span class="game-nav__num">05</span>
-          <span class="game-nav__copy"><b>反応ラボ</b><small>REACTION LAB / 電気分解と反応クイズ</small></span>
-          <span class="game-nav__arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="game-nav__item" type="button" data-view="collection">
-          <span class="game-nav__num">06</span>
-          <span class="game-nav__copy"><b>元素カード帳</b><small>ARCHIVE / 集めたカードを見る</small></span>
-          <span class="game-nav__arrow" aria-hidden="true">→</span>
-        </button>
-      </nav>
-
-      <div class="drawer-collection">
-        <div class="rail__drawer-head">
-          <span>SPECIMENS</span>
-          <b id="mobile-element-count">0 / 10</b>
-        </div>
-        <div class="mini-inventory" id="mobile-inventory"></div>
-      </div>
-
-      <button class="rail__reset" type="button" data-action="reset">RESET LOG / 進捗をリセット</button>
-    </div>
-  </div>
 
   <div class="modal fade game-modal" id="gameModal" tabindex="-1" aria-labelledby="gameModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">

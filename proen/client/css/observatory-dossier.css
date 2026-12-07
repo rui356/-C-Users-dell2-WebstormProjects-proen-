@@ -1630,3 +1630,180 @@ body.is-dragging-element {
     gap: 8px;
   }
 }
+
+/* ==========================================================================
+   チュートリアル
+   ========================================================================== */
+html.tutorial-open,
+html.tutorial-open body {
+  overflow: hidden;
+}
+
+.tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(6, 5, 4, 0.86);
+  backdrop-filter: blur(4px);
+}
+
+.tutorial__panel {
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.tutorial__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
+.tutorial__top b {
+  color: var(--verm);
+  font-weight: 500;
+}
+
+.tutorial__scene {
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.tutorial__scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tutorial__body {
+  padding: 24px 26px 10px;
+}
+
+.tutorial__body h2 {
+  font-size: clamp(20px, 3vw, 27px);
+}
+
+.tutorial__body > p {
+  margin-top: 10px;
+  color: var(--paper-2);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.tutorial__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tutorial__points li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.tutorial__points li::before {
+  content: "・";
+  position: absolute;
+  left: 0;
+  color: var(--verm);
+}
+
+.tutorial__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 0 8px;
+}
+
+.tutorial__dot {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.tutorial__dot.is-active {
+  background: var(--verm);
+  border-color: var(--verm);
+}
+
+.tutorial__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 26px 22px;
+}
+
+.tutorial__skip {
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tutorial__skip:hover {
+  color: var(--paper);
+}
+
+.tutorial__nav {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 575.98px) {
+  .tutorial {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .tutorial__panel {
+    max-height: 100vh;
+    border: 0;
+  }
+
+  .tutorial__body {
+    padding: 20px 18px 8px;
+  }
+
+  .tutorial__actions {
+    padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ==========================================================================
+   元素カード内の化合物リンク
+   ========================================================================== */
+.element-compounds {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.element-compounds .dossier-kicker {
+  display: block;
+  margin-bottom: 10px;
+}
