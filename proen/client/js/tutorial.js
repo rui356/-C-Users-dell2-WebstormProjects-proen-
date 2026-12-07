@@ -13,28 +13,28 @@ const STEPS = [
     points: ['むずかしい操作はありません', '自分のペースで館内を見てまわれます'],
     art: `
       <svg viewBox="0 0 640 320" role="img" aria-label="元素カードのイラスト">
-        <rect width="640" height="320" fill="#12100c"/>
-        <path d="M40 270 H600" stroke="#3a342a" stroke-width="1"/>
+        <rect width="640" height="320" fill="#F5F7FA"/>
+        <path d="M40 270 H600" stroke="#DCE3EB" stroke-width="1"/>
         <g transform="rotate(-7 180 170)">
-          <rect x="86" y="76" width="132" height="176" rx="4" fill="#ede6d6"/>
-          <text x="152" y="116" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6b6254">元素カード</text>
-          <text x="152" y="186" text-anchor="middle" font-family="sans-serif" font-size="64" font-weight="700" fill="#0c0b09">H</text>
-          <text x="152" y="220" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#0c0b09">水素</text>
+          <rect x="86" y="76" width="132" height="176" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <text x="152" y="116" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5F7085">元素カード</text>
+          <text x="152" y="186" text-anchor="middle" font-family="sans-serif" font-size="64" font-weight="700" fill="#243B53">H</text>
+          <text x="152" y="220" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#243B53">水素</text>
         </g>
         <g transform="rotate(5 330 170)">
-          <rect x="264" y="96" width="132" height="176" rx="4" fill="#ede6d6"/>
-          <text x="330" y="136" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6b6254">元素カード</text>
-          <text x="330" y="206" text-anchor="middle" font-family="sans-serif" font-size="64" font-weight="700" fill="#0c0b09">O</text>
-          <text x="330" y="240" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#0c0b09">酸素</text>
+          <rect x="264" y="96" width="132" height="176" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <text x="330" y="136" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5F7085">元素カード</text>
+          <text x="330" y="206" text-anchor="middle" font-family="sans-serif" font-size="64" font-weight="700" fill="#243B53">O</text>
+          <text x="330" y="240" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#243B53">酸素</text>
         </g>
         <g transform="rotate(-3 500 180)">
-          <rect x="432" y="70" width="132" height="176" rx="4" fill="#0c0b09" stroke="#ff4a2b" stroke-width="2"/>
-          <text x="498" y="110" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#ff4a2b">まだ未発見</text>
-          <text x="498" y="180" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="700" fill="#5b5347">？</text>
-          <text x="498" y="214" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#918876">QRで見つけよう</text>
+          <rect x="432" y="70" width="132" height="176" rx="4" fill="#EEF3F8" stroke="#3478B9" stroke-width="2"/>
+          <text x="498" y="110" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#3478B9">まだ未発見</text>
+          <text x="498" y="180" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="700" fill="#5F7085">？</text>
+          <text x="498" y="214" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5F7085">QRで見つけよう</text>
         </g>
-        <circle cx="72" cy="64" r="4" fill="#ff4a2b"/>
-        <text x="86" y="69" font-family="sans-serif" font-size="12" fill="#918876">館内をめぐって集める</text>
+        <circle cx="72" cy="64" r="4" fill="#3478B9"/>
+        <text x="86" y="69" font-family="sans-serif" font-size="12" fill="#5F7085">館内をめぐって集める</text>
       </svg>
     `
   },
@@ -44,35 +44,35 @@ const STEPS = [
     points: ['カメラが使えないときは手入力', '読み取ると展示クイズが始まります'],
     art: `
       <svg viewBox="0 0 640 320" role="img" aria-label="ヘッダーのQRボタンとQRコードのイラスト">
-        <rect width="640" height="320" fill="#12100c"/>
-        <rect x="40" y="28" width="560" height="54" rx="3" fill="#0c0b09" stroke="#3a342a"/>
-        <text x="62" y="61" font-family="sans-serif" font-size="14" fill="#ede6d6">元素たんけん</text>
-        <rect x="438" y="40" width="62" height="30" rx="2" fill="#ff4a2b"/>
-        <text x="469" y="60" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0c0b09">QR</text>
-        <rect x="512" y="40" width="68" height="30" rx="2" fill="none" stroke="#ff4a2b"/>
-        <text x="546" y="60" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ff4a2b">メニュー</text>
-        <path d="M469 74 V116" stroke="#ff4a2b" stroke-width="2" stroke-dasharray="5 5"/>
-        <rect x="92" y="132" width="180" height="150" rx="6" fill="#ede6d6"/>
-        <g fill="#0c0b09">
+        <rect width="640" height="320" fill="#F5F7FA"/>
+        <rect x="40" y="28" width="560" height="54" rx="3" fill="#FFFFFF" stroke="#DCE3EB"/>
+        <text x="62" y="61" font-family="sans-serif" font-size="14" fill="#243B53">元素たんけん</text>
+        <rect x="438" y="40" width="62" height="30" rx="2" fill="#3478B9"/>
+        <text x="469" y="60" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">QR</text>
+        <rect x="512" y="40" width="68" height="30" rx="2" fill="none" stroke="#3478B9"/>
+        <text x="546" y="60" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#3478B9">メニュー</text>
+        <path d="M469 74 V116" stroke="#3478B9" stroke-width="2" stroke-dasharray="5 5"/>
+        <rect x="92" y="132" width="180" height="150" rx="6" fill="#FFFFFF" stroke="#DCE3EB"/>
+        <g fill="#243B53">
           <rect x="116" y="156" width="38" height="38"/><rect x="210" y="156" width="38" height="38"/>
           <rect x="116" y="250" width="38" height="38"/>
         </g>
-        <g fill="#ede6d6">
+        <g fill="#FFFFFF">
           <rect x="124" y="164" width="22" height="22"/><rect x="218" y="164" width="22" height="22"/>
           <rect x="124" y="258" width="22" height="22"/>
         </g>
-        <g fill="#0c0b09">
+        <g fill="#243B53">
           <rect x="170" y="204" width="14" height="14"/><rect x="198" y="204" width="14" height="14"/>
           <rect x="170" y="232" width="14" height="14"/><rect x="226" y="232" width="14" height="14"/>
           <rect x="198" y="260" width="14" height="14"/><rect x="226" y="260" width="14" height="14"/>
         </g>
-        <rect x="330" y="150" width="34" height="112" rx="8" fill="#1a1712" stroke="#918876"/>
-        <rect x="338" y="164" width="18" height="72" rx="2" fill="#3a342a"/>
-        <circle cx="347" cy="248" r="3" fill="#918876"/>
-        <text x="404" y="190" font-family="sans-serif" font-size="15" fill="#ede6d6">展示のQRコードを読み取る</text>
-        <text x="404" y="218" font-family="sans-serif" font-size="12" fill="#918876">カメラ、またはコード入力でOK</text>
-        <path d="M378 206 H396" stroke="#ff4a2b" stroke-width="2"/>
-        <path d="M390 200 L398 206 L390 212" fill="none" stroke="#ff4a2b" stroke-width="2"/>
+        <rect x="330" y="150" width="34" height="112" rx="8" fill="#FFFFFF" stroke="#5F7085"/>
+        <rect x="338" y="164" width="18" height="72" rx="2" fill="#DCE3EB"/>
+        <circle cx="347" cy="248" r="3" fill="#5F7085"/>
+        <text x="404" y="190" font-family="sans-serif" font-size="15" fill="#243B53">展示のQRコードを読み取る</text>
+        <text x="404" y="218" font-family="sans-serif" font-size="12" fill="#5F7085">カメラ、またはコード入力でOK</text>
+        <path d="M378 206 H396" stroke="#3478B9" stroke-width="2"/>
+        <path d="M390 200 L398 206 L390 212" fill="none" stroke="#3478B9" stroke-width="2"/>
       </svg>
     `
   },
@@ -82,26 +82,26 @@ const STEPS = [
     points: ['正解すると元素カードが手に入る', 'まちがえても大丈夫'],
     art: `
       <svg viewBox="0 0 640 320" role="img" aria-label="クイズと元素カードのイラスト">
-        <rect width="640" height="320" fill="#12100c"/>
-        <rect x="48" y="38" width="330" height="244" rx="4" fill="#ede6d6"/>
-        <text x="72" y="72" font-family="sans-serif" font-size="11" fill="#6b6254">展示クイズ</text>
-        <text x="72" y="104" font-family="sans-serif" font-size="17" font-weight="700" fill="#0c0b09">この展示のテーマは？</text>
-        <g font-family="sans-serif" font-size="13" fill="#0c0b09">
-          <rect x="72" y="128" width="282" height="38" rx="2" fill="#e0d8c8"/>
+        <rect width="640" height="320" fill="#F5F7FA"/>
+        <rect x="48" y="38" width="330" height="244" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+        <text x="72" y="72" font-family="sans-serif" font-size="11" fill="#5F7085">展示クイズ</text>
+        <text x="72" y="104" font-family="sans-serif" font-size="17" font-weight="700" fill="#243B53">この展示のテーマは？</text>
+        <g font-family="sans-serif" font-size="13" fill="#243B53">
+          <rect x="72" y="128" width="282" height="38" rx="2" fill="#EEF3F8"/>
           <text x="88" y="152">1. 大地と宇宙</text>
-          <rect x="72" y="178" width="282" height="38" rx="2" fill="#ff4a2b"/>
-          <text x="88" y="202" fill="#0c0b09">2. 月と星 <tspan font-size="11">← 正解！</tspan></text>
-          <rect x="72" y="228" width="282" height="38" rx="2" fill="#e0d8c8"/>
+          <rect x="72" y="178" width="282" height="38" rx="2" fill="#3478B9"/>
+          <text x="88" y="202" fill="#FFFFFF">2. 月と星 <tspan font-size="11">← 正解！</tspan></text>
+          <rect x="72" y="228" width="282" height="38" rx="2" fill="#EEF3F8"/>
           <text x="88" y="252">3. 海と生き物</text>
         </g>
-        <path d="M396 160 H436" stroke="#ff4a2b" stroke-width="2"/>
-        <path d="M428 152 L438 160 L428 168" fill="none" stroke="#ff4a2b" stroke-width="2"/>
-        <rect x="452" y="86" width="140" height="170" rx="4" fill="#ede6d6"/>
-        <text x="522" y="124" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6b6254">元素カード</text>
-        <text x="522" y="194" text-anchor="middle" font-family="sans-serif" font-size="62" font-weight="700" fill="#0c0b09">O</text>
-        <text x="522" y="228" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#0c0b09">酸素</text>
-        <circle cx="612" cy="54" r="18" fill="#ff4a2b"/>
-        <text x="612" y="60" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0c0b09">ゲット</text>
+        <path d="M396 160 H436" stroke="#3478B9" stroke-width="2"/>
+        <path d="M428 152 L438 160 L428 168" fill="none" stroke="#3478B9" stroke-width="2"/>
+        <rect x="452" y="86" width="140" height="170" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+        <text x="522" y="124" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5F7085">元素カード</text>
+        <text x="522" y="194" text-anchor="middle" font-family="sans-serif" font-size="62" font-weight="700" fill="#243B53">O</text>
+        <text x="522" y="228" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#243B53">酸素</text>
+        <circle cx="612" cy="54" r="18" fill="#237A52"/>
+        <text x="612" y="60" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">ゲット</text>
       </svg>
     `
   },
@@ -111,33 +111,33 @@ const STEPS = [
     points: ['惑星図鑑：8つの惑星を調査', '反応ラボ：電気分解と反応クイズ'],
     art: `
       <svg viewBox="0 0 640 320" role="img" aria-label="惑星・反応・化合物のイラスト">
-        <rect width="640" height="320" fill="#12100c"/>
+        <rect width="640" height="320" fill="#F5F7FA"/>
         <g>
-          <rect x="36" y="56" width="176" height="208" rx="4" fill="#1a1712" stroke="#3a342a"/>
+          <rect x="36" y="56" width="176" height="208" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
           <circle cx="124" cy="132" r="42" fill="#7dcfff"/>
-          <ellipse cx="124" cy="132" rx="62" ry="12" fill="none" stroke="#8fb3cc" stroke-width="2"/>
-          <text x="124" y="212" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#ede6d6">惑星図鑑</text>
-          <text x="124" y="236" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#918876">元素から調べる</text>
+          <ellipse cx="124" cy="132" rx="62" ry="12" fill="none" stroke="#2E6F95" stroke-width="2"/>
+          <text x="124" y="212" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#243B53">惑星図鑑</text>
+          <text x="124" y="236" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5F7085">元素から調べる</text>
         </g>
         <g>
-          <rect x="232" y="56" width="176" height="208" rx="4" fill="#1a1712" stroke="#3a342a"/>
-          <rect x="268" y="116" width="46" height="34" rx="3" fill="#ede6d6"/>
-          <rect x="326" y="116" width="46" height="34" rx="3" fill="#ede6d6"/>
-          <path d="M292 150 V176 H320" fill="none" stroke="#e0a63c" stroke-width="2"/>
-          <text x="320" y="206" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#ede6d6">反応ラボ</text>
-          <text x="320" y="230" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#918876">生成物を組み立てる</text>
+          <rect x="232" y="56" width="176" height="208" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <rect x="268" y="116" width="46" height="34" rx="3" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <rect x="326" y="116" width="46" height="34" rx="3" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <path d="M292 150 V176 H320" fill="none" stroke="#E88B35" stroke-width="2"/>
+          <text x="320" y="206" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#243B53">反応ラボ</text>
+          <text x="320" y="230" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5F7085">生成物を組み立てる</text>
         </g>
         <g>
-          <rect x="428" y="56" width="176" height="208" rx="4" fill="#1a1712" stroke="#3a342a"/>
+          <rect x="428" y="56" width="176" height="208" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
           <circle cx="472" cy="132" r="18" fill="#7fd8ff"/>
-          <text x="472" y="137" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0c0b09">H</text>
+          <text x="472" y="137" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#243B53">H</text>
           <circle cx="516" cy="132" r="18" fill="#8fe3c0"/>
-          <text x="516" y="137" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0c0b09">O</text>
-          <path d="M490 132 H498 M534 132 H542" stroke="#ff4a2b" stroke-width="2"/>
-          <rect x="548" y="108" width="40" height="48" rx="3" fill="#ff4a2b"/>
-          <text x="568" y="138" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0c0b09">H₂O</text>
-          <text x="516" y="206" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#ede6d6">化合物マップ</text>
-          <text x="516" y="230" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#918876">元素の組み合わせ</text>
+          <text x="516" y="137" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#243B53">O</text>
+          <path d="M490 132 H498 M534 132 H542" stroke="#3478B9" stroke-width="2"/>
+          <rect x="548" y="108" width="40" height="48" rx="3" fill="#3478B9"/>
+          <text x="568" y="138" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#FFFFFF">H₂O</text>
+          <text x="516" y="206" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#243B53">化合物マップ</text>
+          <text x="516" y="230" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5F7085">元素の組み合わせ</text>
         </g>
       </svg>
     `
@@ -148,27 +148,27 @@ const STEPS = [
     points: ['水 H₂O は水素と酸素から', '元素ノードを選ぶと関係が光ります'],
     art: `
       <svg viewBox="0 0 640 320" role="img" aria-label="化合物マップのイラスト">
-        <rect width="640" height="320" fill="#12100c"/>
-        <text x="54" y="48" font-family="sans-serif" font-size="12" fill="#918876">元素</text>
-        <text x="470" y="48" font-family="sans-serif" font-size="12" fill="#918876">化合物</text>
+        <rect width="640" height="320" fill="#F5F7FA"/>
+        <text x="54" y="48" font-family="sans-serif" font-size="12" fill="#5F7085">元素</text>
+        <text x="470" y="48" font-family="sans-serif" font-size="12" fill="#5F7085">化合物</text>
         <g>
           <circle cx="150" cy="116" r="30" fill="#7fd8ff"/>
-          <text x="150" y="123" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#0c0b09">H</text>
-          <text x="150" y="166" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#ede6d6">水素</text>
+          <text x="150" y="123" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#243B53">H</text>
+          <text x="150" y="166" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#243B53">水素</text>
           <circle cx="150" cy="238" r="30" fill="#8fe3c0"/>
-          <text x="150" y="245" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#0c0b09">O</text>
-          <text x="150" y="288" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#ede6d6">酸素</text>
+          <text x="150" y="245" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#243B53">O</text>
+          <text x="150" y="288" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#243B53">酸素</text>
         </g>
-        <path d="M182 120 C300 120, 340 160, 430 160" fill="none" stroke="#ff4a2b" stroke-width="2"/>
-        <path d="M182 234 C300 234, 340 180, 430 172" fill="none" stroke="#ff4a2b" stroke-width="2"/>
+        <path d="M182 120 C300 120, 340 160, 430 160" fill="none" stroke="#3478B9" stroke-width="2"/>
+        <path d="M182 234 C300 234, 340 180, 430 172" fill="none" stroke="#3478B9" stroke-width="2"/>
         <g>
-          <rect x="436" y="124" width="150" height="92" rx="4" fill="#ede6d6"/>
-          <text x="511" y="156" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6b6254">化合物</text>
-          <text x="511" y="188" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#0c0b09">水</text>
-          <text x="511" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0c0b09">H₂O</text>
+          <rect x="436" y="124" width="150" height="92" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <text x="511" y="156" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5F7085">化合物</text>
+          <text x="511" y="188" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#243B53">水</text>
+          <text x="511" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#243B53">H₂O</text>
         </g>
-        <rect x="436" y="244" width="150" height="44" rx="3" fill="#1a1712" stroke="#3a342a"/>
-        <text x="511" y="271" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#918876">タップで使用例を見る</text>
+        <rect x="436" y="244" width="150" height="44" rx="3" fill="#FFFFFF" stroke="#DCE3EB"/>
+        <text x="511" y="271" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5F7085">タップで使用例を見る</text>
       </svg>
     `
   },
@@ -178,32 +178,32 @@ const STEPS = [
     points: ['QRはヘッダーに固定', 'メニューからチュートリアルを再表示できます'],
     art: `
       <svg viewBox="0 0 640 320" role="img" aria-label="メニュー画面と表示切替のイラスト">
-        <rect width="640" height="320" fill="#12100c"/>
-        <rect x="40" y="28" width="560" height="54" rx="3" fill="#0c0b09" stroke="#3a342a"/>
-        <text x="62" y="61" font-family="sans-serif" font-size="14" fill="#ede6d6">元素たんけん</text>
-        <rect x="446" y="40" width="52" height="30" rx="2" fill="#ede6d6"/>
-        <text x="472" y="60" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0c0b09">あ</text>
-        <rect x="512" y="40" width="68" height="30" rx="2" fill="none" stroke="#ff4a2b"/>
-        <text x="546" y="60" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ff4a2b">メニュー</text>
+        <rect width="640" height="320" fill="#F5F7FA"/>
+        <rect x="40" y="28" width="560" height="54" rx="3" fill="#FFFFFF" stroke="#DCE3EB"/>
+        <text x="62" y="61" font-family="sans-serif" font-size="14" fill="#243B53">元素たんけん</text>
+        <rect x="446" y="40" width="52" height="30" rx="2" fill="#EEF3F8" stroke="#DCE3EB"/>
+        <text x="472" y="60" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#243B53">あ</text>
+        <rect x="512" y="40" width="68" height="30" rx="2" fill="none" stroke="#3478B9"/>
+        <text x="546" y="60" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#3478B9">メニュー</text>
         <g font-family="sans-serif">
-          <rect x="48" y="112" width="168" height="80" rx="4" fill="#1a1712" stroke="#3a342a"/>
-          <text x="66" y="146" font-size="15" fill="#ede6d6">館内マップ</text>
-          <text x="66" y="170" font-size="11" fill="#918876">展示を見てまわる</text>
-          <rect x="236" y="112" width="168" height="80" rx="4" fill="#1a1712" stroke="#3a342a"/>
-          <text x="254" y="146" font-size="15" fill="#ede6d6">惑星図鑑</text>
-          <text x="254" y="170" font-size="11" fill="#918876">8つの惑星</text>
-          <rect x="424" y="112" width="168" height="80" rx="4" fill="#1a1712" stroke="#3a342a"/>
-          <text x="442" y="146" font-size="15" fill="#ede6d6">化合物マップ</text>
-          <text x="442" y="170" font-size="11" fill="#918876">元素の組み合わせ</text>
-          <rect x="48" y="208" width="168" height="80" rx="4" fill="#1a1712" stroke="#3a342a"/>
-          <text x="66" y="242" font-size="15" fill="#ede6d6">反応ラボ</text>
-          <text x="66" y="266" font-size="11" fill="#918876">電気分解とクイズ</text>
-          <rect x="236" y="208" width="168" height="80" rx="4" fill="#1a1712" stroke="#3a342a"/>
-          <text x="254" y="242" font-size="15" fill="#ede6d6">元素カード帳</text>
-          <text x="254" y="266" font-size="11" fill="#918876">集めたカード</text>
-          <rect x="424" y="208" width="168" height="80" rx="4" fill="#12100c" stroke="#ff4a2b"/>
-          <text x="442" y="242" font-size="15" fill="#ff4a2b">チュートリアル</text>
-          <text x="442" y="266" font-size="11" fill="#918876">もう一度見る</text>
+          <rect x="48" y="112" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <text x="66" y="146" font-size="15" fill="#243B53">館内マップ</text>
+          <text x="66" y="170" font-size="11" fill="#5F7085">展示を見てまわる</text>
+          <rect x="236" y="112" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <text x="254" y="146" font-size="15" fill="#243B53">惑星図鑑</text>
+          <text x="254" y="170" font-size="11" fill="#5F7085">8つの惑星</text>
+          <rect x="424" y="112" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <text x="442" y="146" font-size="15" fill="#243B53">化合物マップ</text>
+          <text x="442" y="170" font-size="11" fill="#5F7085">元素の組み合わせ</text>
+          <rect x="48" y="208" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <text x="66" y="242" font-size="15" fill="#243B53">反応ラボ</text>
+          <text x="66" y="266" font-size="11" fill="#5F7085">電気分解とクイズ</text>
+          <rect x="236" y="208" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#DCE3EB"/>
+          <text x="254" y="242" font-size="15" fill="#243B53">元素カード帳</text>
+          <text x="254" y="266" font-size="11" fill="#5F7085">集めたカード</text>
+          <rect x="424" y="208" width="168" height="80" rx="4" fill="#EEF3F8" stroke="#3478B9"/>
+          <text x="442" y="242" font-size="15" fill="#3478B9">チュートリアル</text>
+          <text x="442" y="266" font-size="11" fill="#5F7085">もう一度見る</text>
         </g>
       </svg>
     `

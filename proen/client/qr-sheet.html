@@ -6,11 +6,13 @@
   <title>掲示用QRコード｜奥州宇宙遊学館 元素たんけん</title>
   <style>
     :root {
-      --ink: #0c0b09;
-      --paper: #ede6d6;
-      --muted: #918876;
-      --line: rgba(237, 230, 214, 0.22);
-      --verm: #ff4a2b;
+      --ink: #f5f7fa;
+      --paper: #243b53;
+      --muted: #5f7085;
+      --line: #dce3eb;
+      --verm: #2f6ca7;
+      --accent: #e88b35;
+      --card: #ffffff;
     }
     * { box-sizing: border-box; }
     body {
@@ -64,7 +66,7 @@
     .qr-card {
       padding: 16px;
       border: 1px solid var(--line);
-      background: #12100c;
+      background: var(--card);
     }
     .qr-card__head {
       display: flex;
@@ -113,7 +115,7 @@
       .qr-grid { grid-template-columns: 1fr; }
     }
     @media print {
-      :root { --ink: #fff; --paper: #111; --muted: #555; --line: #bbb; --verm: #b3260f; }
+      :root { --ink: #fff; --paper: #111; --muted: #555; --line: #bbb; --verm: #2f6ca7; --card: #fff; }
       body { padding: 0; background: #fff; color: #111; }
       .sheet-actions { display: none; }
       .qr-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }

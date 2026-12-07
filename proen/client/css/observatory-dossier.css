@@ -3,8 +3,8 @@
    ========================================================================== */
 
 .modal-backdrop.show {
-  opacity: 0.86;
-  background: #070604;
+  opacity: 0.58;
+  background: #0f1b2a;
 }
 
 .game-modal .modal-dialog {
@@ -22,11 +22,11 @@
 
 .game-modal .modal-content {
   max-height: calc(100vh - 3.5rem);
-  background: var(--ink-2);
+  background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 0;
   color: var(--paper);
-  box-shadow: 0 24px 0 rgba(0, 0, 0, 0.28);
+  box-shadow: 0 24px 60px rgba(36, 59, 83, 0.22);
 }
 
 .game-modal .modal-header {
@@ -35,15 +35,15 @@
   justify-content: space-between;
   gap: 20px;
   padding: 22px 28px 18px;
-  background: var(--ink-2);
+  background: var(--surface);
   border: 0;
-  border-top: 3px solid var(--verm);
+  border-top: 3px solid var(--primary);
   border-bottom: 1px solid var(--line);
 }
 
-.game-modal .modal-header--sky { border-top-color: var(--blue); }
-.game-modal .modal-header--mint { border-top-color: var(--teal); }
-.game-modal .modal-header--stars { border-top-color: var(--amber); }
+.game-modal .modal-header--sky { border-top-color: var(--info-ink); }
+.game-modal .modal-header--mint { border-top-color: var(--success-ink); }
+.game-modal .modal-header--stars { border-top-color: var(--accent-ink); }
 
 .dossier-heading {
   min-width: 0;
@@ -51,15 +51,15 @@
 
 .dossier-kicker {
   display: block;
-  color: var(--verm);
+  color: var(--primary-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.16em;
 }
 
-.modal-header--sky .dossier-kicker { color: var(--blue); }
-.modal-header--mint .dossier-kicker { color: var(--teal); }
-.modal-header--stars .dossier-kicker { color: var(--amber); }
+.modal-header--sky .dossier-kicker { color: var(--info-ink); }
+.modal-header--mint .dossier-kicker { color: var(--success-ink); }
+.modal-header--stars .dossier-kicker { color: var(--accent-ink); }
 
 .dossier-title {
   margin-top: 4px;
@@ -71,7 +71,7 @@
 
 .dossier-sub {
   margin-top: 5px;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 8.5px;
   letter-spacing: 0.04em;
@@ -87,7 +87,7 @@
   background: none;
   border: 0;
   border-left: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--muted-ink);
   cursor: pointer;
 }
 
@@ -107,13 +107,13 @@
 }
 
 .dossier-close:hover b {
-  color: var(--verm);
+  color: var(--primary-ink);
   transform: rotate(90deg);
 }
 
 .game-modal .modal-body {
   padding: 22px 28px 30px;
-  background: var(--ink-2);
+  background: var(--surface);
 }
 
 /* --- Notes and actions --------------------------------------------------- */
@@ -123,12 +123,12 @@
   gap: 12px;
   padding: 12px 16px;
   margin-bottom: 18px;
-  background: rgba(237, 230, 214, 0.035);
+  background: rgba(36, 59, 83, 0.035);
   border-left: 2px solid var(--verm);
 }
 
 .dossier-note__no {
-  color: var(--verm);
+  color: var(--primary-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.08em;
@@ -149,14 +149,14 @@
   display: flex;
   gap: 8px;
   margin-top: 16px;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 10px;
   line-height: 1.8;
 }
 
 .dossier-fine__mark {
   flex: 0 0 auto;
-  color: var(--verm);
+  color: var(--primary-ink);
 }
 
 .dossier-fine__body {
@@ -201,8 +201,8 @@
 }
 
 .dropzone:hover {
-  background: rgba(237, 230, 214, 0.035);
-  border-color: var(--verm);
+  background: rgba(36, 59, 83, 0.035);
+  border-color: var(--primary-ink);
 }
 
 .dropzone__cross {
@@ -241,7 +241,7 @@
 }
 
 .dropzone small {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.04em;
@@ -272,7 +272,7 @@
 }
 
 .preview__label {
-  color: var(--verm);
+  color: var(--primary-ink);
   font-family: var(--font-mono);
   font-size: 7px;
   letter-spacing: 0.14em;
@@ -289,7 +289,7 @@
 }
 
 .preview__meta small {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 8px;
 }
@@ -304,7 +304,7 @@
   min-height: 300px;
   border: 1px solid var(--line-strong);
   overflow: hidden;
-  background: var(--ink);
+  background: var(--surface-2);
 }
 
 .scan img {
@@ -321,7 +321,7 @@
   left: 0;
   width: 1px;
   background: var(--verm);
-  box-shadow: 0 0 12px rgba(255, 74, 43, 0.5);
+  box-shadow: 0 0 12px rgba(52, 120, 185, 0.5);
   animation: scan-sweep 2s ease-in-out infinite;
 }
 
@@ -336,12 +336,13 @@
   bottom: 0;
   left: 0;
   padding: 18px 20px;
-  background: rgba(12, 11, 9, 0.9);
-  border-top: 1px solid var(--line-strong);
+  background: rgba(15, 27, 42, 0.84);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
 }
 
 .scan__kicker {
-  color: var(--verm);
+  color: #f6c795;
   font-family: var(--font-mono);
   font-size: 7.5px;
   letter-spacing: 0.16em;
@@ -356,7 +357,7 @@
 }
 
 .scan__copy p {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 10.5px;
 }
 
@@ -369,7 +370,7 @@
 .scan__dots i {
   width: 5px;
   height: 5px;
-  background: var(--paper);
+  background: #ffffff;
   animation: dot-pulse 1s infinite;
 }
 
@@ -396,7 +397,7 @@
 .step-label span {
   padding: 1px 5px;
   border: 1px solid var(--verm);
-  color: var(--verm);
+  color: var(--primary-ink);
   font-size: 7.5px;
 }
 
@@ -434,8 +435,8 @@
 }
 
 .candidate input:checked + .candidate__card {
-  background: rgba(255, 74, 43, 0.07);
-  border-color: var(--verm);
+  background: rgba(52, 120, 185, 0.07);
+  border-color: var(--primary-ink);
 }
 
 .candidate input:focus-visible + .candidate__card {
@@ -444,13 +445,13 @@
 }
 
 .candidate__no {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 11px;
 }
 
 .candidate input:checked + .candidate__card .candidate__no {
-  color: var(--verm);
+  color: var(--primary-ink);
 }
 
 .candidate__copy {
@@ -467,7 +468,7 @@
 .candidate__copy small {
   display: block;
   overflow: hidden;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 7.5px;
   letter-spacing: 0.03em;
@@ -508,7 +509,7 @@
 }
 
 .manual-pick label {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.08em;
@@ -518,7 +519,7 @@
   flex: 1;
   min-width: 200px;
   padding: 8px 10px;
-  background: var(--ink);
+  background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 0;
   color: var(--paper);
@@ -526,7 +527,7 @@
 }
 
 .manual-pick select:focus {
-  border-color: var(--verm);
+  border-color: var(--primary-ink);
   outline: none;
 }
 
@@ -570,34 +571,34 @@
 }
 
 .quiz-choice__letter {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 9px;
 }
 
 .quiz-choice:hover {
   padding-left: 14px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--primary-soft);
+  color: var(--text);
 }
 
 .quiz-choice:hover .quiz-choice__letter {
-  color: var(--verm);
+  color: var(--primary-ink);
 }
 
 .quiz-choice.is-wrong {
-  border-color: var(--verm);
-  color: var(--verm);
+  border-color: var(--danger);
+  color: var(--danger-ink);
 }
 
 .quiz-choice.is-wrong .quiz-choice__letter {
-  color: var(--verm);
+  color: var(--danger-ink);
 }
 
 .quiz-feedback {
   min-height: 18px;
   margin-top: 10px;
-  color: var(--verm);
+  color: var(--danger-ink);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -609,7 +610,7 @@
 
 .result__kicker {
   display: block;
-  color: var(--verm);
+  color: var(--primary-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.16em;
@@ -630,7 +631,7 @@
 
 .result__formula {
   margin-top: 8px;
-  color: var(--verm);
+  color: var(--primary-ink);
   font-family: var(--font-display);
   font-size: clamp(52px, 8vw, 76px);
   font-weight: 600;
@@ -647,7 +648,7 @@
 .award-card {
   min-width: 100px;
   padding: 12px 16px;
-  background: rgba(237, 230, 214, 0.03);
+  background: rgba(36, 59, 83, 0.03);
   border: 1px solid var(--line-strong);
   border-top: 3px solid var(--el-color, var(--paper));
 }
@@ -663,7 +664,7 @@
 .award-card small {
   display: block;
   margin-top: 4px;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 7.5px;
   letter-spacing: 0.04em;
@@ -682,7 +683,7 @@
 
 .formula-bar > span {
   flex: 0 0 auto;
-  color: var(--verm);
+  color: var(--primary-ink);
   font-family: var(--font-display);
   font-size: clamp(38px, 5vw, 52px);
   font-weight: 600;
@@ -699,7 +700,7 @@
 .formula-bar small {
   display: block;
   margin-top: 2px;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 10.5px;
   line-height: 1.6;
 }
@@ -728,7 +729,7 @@
 }
 
 .builder__title span {
-  color: var(--verm);
+  color: var(--primary-ink);
   font-size: 7.5px;
 }
 
@@ -747,7 +748,7 @@
   width: 78px;
   min-height: 82px;
   padding: 8px;
-  background: rgba(237, 230, 214, 0.02);
+  background: rgba(36, 59, 83, 0.02);
   border: 1px solid var(--line-strong);
   color: var(--paper);
   cursor: grab;
@@ -763,23 +764,23 @@
 }
 
 .drag-element small {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 7.5px;
 }
 
 .drag-element:hover {
-  border-color: var(--paper);
+  border-color: var(--primary);
 }
 
 .drag-element.is-selected {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
 }
 
 .drag-element.is-selected small {
-  color: rgba(12, 11, 9, 0.6);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .drag-element.is-dragging-source {
@@ -798,7 +799,7 @@
 
 .builder__hint {
   margin-top: 10px;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 10px;
   line-height: 1.7;
 }
@@ -832,25 +833,25 @@
 }
 
 .chem-slot small {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 7px;
 }
 
 .chem-slot.is-filled {
-  background: var(--paper);
+  background: var(--primary-soft);
   border-style: solid;
-  border-color: var(--paper);
-  color: var(--ink);
+  border-color: var(--primary);
+  color: var(--text);
 }
 
 .chem-slot.is-filled small {
-  color: rgba(12, 11, 9, 0.6);
+  color: var(--muted-ink);
 }
 
 .chem-slot.is-drop-hot {
-  background: rgba(255, 74, 43, 0.08);
-  border-color: var(--verm);
+  background: rgba(52, 120, 185, 0.08);
+  border-color: var(--primary-ink);
 }
 
 .slot-grid--review {
@@ -861,14 +862,14 @@
   margin-top: 10px;
   padding: 8px 10px;
   border-left: 2px solid var(--line-strong);
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 10.5px;
   line-height: 1.7;
 }
 
 .builder-status.is-ok {
-  border-left-color: var(--teal);
-  color: var(--teal);
+  border-left-color: var(--success-ink);
+  color: var(--success-ink);
 }
 
 .drag-ghost {
@@ -878,9 +879,10 @@
   width: 56px;
   height: 56px;
   place-items: center;
-  background: var(--paper);
-  border: 2px solid var(--verm);
-  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  color: var(--text);
+  box-shadow: 0 8px 20px rgba(36, 59, 83, 0.22);
   font-family: var(--font-mono);
   font-size: 18px;
   font-weight: 500;
@@ -904,15 +906,16 @@ body.is-dragging-element {
   gap: 6px 20px;
   align-items: end;
   padding: 18px 22px 20px;
-  background: var(--paper);
-  border-top: 3px solid var(--el-color, var(--verm));
-  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--el-color, var(--primary));
+  color: var(--text);
 }
 
 .specimen-sheet__no {
   grid-area: no;
   margin-bottom: 8px;
-  color: rgba(12, 11, 9, 0.55);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 7px;
   letter-spacing: 0.14em;
@@ -938,15 +941,15 @@ body.is-dragging-element {
 
 .specimen-sheet__meta p {
   margin: 2px 0 8px;
-  color: rgba(12, 11, 9, 0.6);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.06em;
 }
 
 .specimen-sheet .status-badge {
-  border-color: rgba(12, 11, 9, 0.5);
-  color: var(--ink);
+  border-color: var(--border-strong);
+  color: var(--text);
 }
 
 .locked-sheet {
@@ -960,7 +963,7 @@ body.is-dragging-element {
 }
 
 .locked-sheet__no {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 7px;
   letter-spacing: 0.14em;
@@ -968,7 +971,7 @@ body.is-dragging-element {
 
 .locked-sheet__glyph {
   margin: 4px 0;
-  color: rgba(237, 230, 214, 0.28);
+  color: rgba(36, 59, 83, 0.28);
   font-family: var(--font-display);
   font-size: 66px;
   font-weight: 600;
@@ -983,7 +986,7 @@ body.is-dragging-element {
 
 .locked-sheet p {
   max-width: 52ch;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 11.5px;
   line-height: 1.8;
 }
@@ -1002,7 +1005,7 @@ body.is-dragging-element {
 }
 
 .data-list dt {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.06em;
@@ -1036,7 +1039,7 @@ body.is-dragging-element {
 }
 
 .subject__no {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 7px;
   letter-spacing: 0.14em;
@@ -1064,7 +1067,7 @@ body.is-dragging-element {
   max-height: 58vh;
   object-fit: contain;
   margin: 0 auto;
-  background: var(--ink);
+  background: var(--surface-2);
 }
 
 .lightbox-meta {
@@ -1074,7 +1077,7 @@ body.is-dragging-element {
   align-items: center;
   padding: 10px 12px;
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 8px;
 }
@@ -1084,12 +1087,12 @@ body.is-dragging-element {
   grid-template-columns: 32px minmax(0, 1fr);
   gap: 12px;
   padding: 16px 18px;
-  background: rgba(255, 74, 43, 0.05);
-  border: 1px solid rgba(255, 74, 43, 0.4);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
 }
 
 .danger-panel__mark {
-  color: var(--verm);
+  color: var(--danger-ink);
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 600;
@@ -1268,7 +1271,7 @@ body.is-dragging-element {
 .element-art {
   margin: 0 0 20px;
   border: 1px solid var(--line);
-  background: #0a0907;
+  background: var(--surface);
 }
 
 .element-art img {
@@ -1298,7 +1301,7 @@ body.is-dragging-element {
 .qr-panel {
   margin: 18px 0;
   border: 1px solid var(--line-strong);
-  background: #0a0907;
+  background: var(--surface);
 }
 
 .qr-panel__head {
@@ -1312,7 +1315,7 @@ body.is-dragging-element {
 }
 
 .qr-panel__head span {
-  color: var(--verm);
+  color: var(--primary-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.14em;
@@ -1329,7 +1332,7 @@ body.is-dragging-element {
   display: grid;
   place-items: center;
   min-height: 220px;
-  background: radial-gradient(circle at 50% 46%, rgba(237, 230, 214, 0.06), transparent 68%);
+  background: radial-gradient(circle at 50% 46%, rgba(36, 59, 83, 0.06), transparent 68%);
   overflow: hidden;
 }
 
@@ -1355,7 +1358,7 @@ body.is-dragging-element {
 
 .qr-camera__idle p {
   margin: 0;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 11.5px;
 }
 
@@ -1392,7 +1395,7 @@ body.is-dragging-element {
 .qr-camera__status {
   margin: 0;
   padding: 0 14px 12px;
-  color: var(--amber);
+  color: var(--accent-ink);
   font-size: 11px;
   line-height: 1.6;
   text-align: center;
@@ -1405,7 +1408,7 @@ body.is-dragging-element {
 .qr-panel__hint {
   padding: 12px 14px;
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 10.5px;
   line-height: 1.7;
 }
@@ -1422,7 +1425,7 @@ body.is-dragging-element {
 .qr-manual > label {
   display: block;
   margin-bottom: 6px;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.12em;
@@ -1438,7 +1441,7 @@ body.is-dragging-element {
   min-width: 0;
   padding: 11px 12px;
   border: 1px solid var(--line-strong);
-  background: #0a0907;
+  background: var(--surface);
   color: var(--paper);
   font-family: var(--font-mono);
   font-size: 13px;
@@ -1447,12 +1450,12 @@ body.is-dragging-element {
 
 .qr-manual__row input:focus {
   outline: 0;
-  border-color: var(--verm);
+  border-color: var(--primary-ink);
 }
 
 .qr-manual__hint {
   margin-top: 6px;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 10px;
   line-height: 1.6;
 }
@@ -1464,7 +1467,7 @@ body.is-dragging-element {
 }
 
 .qr-demo summary {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 11px;
   cursor: pointer;
 }
@@ -1491,13 +1494,13 @@ body.is-dragging-element {
 
 .qr-demo__body p {
   margin: 0 0 6px;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 11px;
   line-height: 1.7;
 }
 
 .qr-demo__body code {
-  color: var(--verm);
+  color: var(--primary-ink);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -1516,7 +1519,7 @@ body.is-dragging-element {
   margin: 0 0 18px;
   padding: 12px 14px;
   border: 1px solid var(--line);
-  background: #0a0907;
+  background: var(--surface);
   font-family: var(--font-display);
 }
 
@@ -1526,7 +1529,7 @@ body.is-dragging-element {
 }
 
 .reaction-equation__arrow {
-  color: var(--verm);
+  color: var(--primary-ink);
   font-size: 20px;
 }
 
@@ -1543,11 +1546,11 @@ body.is-dragging-element {
 }
 
 .reaction-equation__right i.is-empty {
-  color: var(--muted);
+  color: var(--muted-ink);
 }
 
 .reaction-equation__right b {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-weight: 400;
 }
 
@@ -1565,7 +1568,7 @@ body.is-dragging-element {
   min-width: 86px;
   padding: 10px 12px;
   border: 1px solid var(--line-strong);
-  background: rgba(237, 230, 214, 0.02);
+  background: rgba(36, 59, 83, 0.02);
   color: var(--paper);
   text-align: left;
   cursor: grab;
@@ -1580,7 +1583,7 @@ body.is-dragging-element {
 }
 
 .drag-card small {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 9px;
   line-height: 1.4;
 }
@@ -1589,19 +1592,19 @@ body.is-dragging-element {
   position: absolute;
   top: 6px;
   right: 8px;
-  color: var(--verm);
+  color: var(--primary-ink);
   font-family: var(--font-mono);
   font-size: 9px;
   font-style: normal;
 }
 
 .drag-card:hover {
-  border-color: var(--verm);
+  border-color: var(--primary-ink);
 }
 
 .drag-card.is-selected {
-  border-color: var(--verm);
-  background: rgba(255, 74, 43, 0.1);
+  border-color: var(--primary-ink);
+  background: rgba(52, 120, 185, 0.1);
 }
 
 .drag-card.is-dragging-source {
@@ -1646,7 +1649,7 @@ html.tutorial-open body {
   display: grid;
   place-items: center;
   padding: 18px;
-  background: rgba(6, 5, 4, 0.86);
+  background: rgba(15, 27, 42, 0.55);
   backdrop-filter: blur(4px);
 }
 
@@ -1654,9 +1657,9 @@ html.tutorial-open body {
   width: min(760px, 100%);
   max-height: 92vh;
   overflow-y: auto;
-  background: var(--ink-2);
+  background: var(--surface);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 60px rgba(36, 59, 83, 0.24);
 }
 
 .tutorial__top {
@@ -1666,19 +1669,19 @@ html.tutorial-open body {
   gap: 16px;
   padding: 13px 20px;
   border-bottom: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--muted-ink);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.14em;
 }
 
 .tutorial__top b {
-  color: var(--verm);
+  color: var(--primary-ink);
   font-weight: 500;
 }
 
 .tutorial__scene {
-  background: var(--ink);
+  background: var(--surface-2);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1710,7 +1713,7 @@ html.tutorial-open body {
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 11px;
 }
 
@@ -1723,7 +1726,7 @@ html.tutorial-open body {
   content: "・";
   position: absolute;
   left: 0;
-  color: var(--verm);
+  color: var(--primary-ink);
 }
 
 .tutorial__dots {
@@ -1743,7 +1746,7 @@ html.tutorial-open body {
 
 .tutorial__dot.is-active {
   background: var(--verm);
-  border-color: var(--verm);
+  border-color: var(--primary-ink);
 }
 
 .tutorial__actions {
@@ -1758,7 +1761,7 @@ html.tutorial-open body {
   padding: 6px 0;
   background: none;
   border: 0;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 11px;
   text-decoration: underline;
   text-underline-offset: 3px;

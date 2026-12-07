@@ -490,7 +490,7 @@ export function renderMuseum() {
       <section class="hero">
         <div class="hero__copy">
           <p class="hero__kicker">FIELD NOTE 001 <span>/</span> OSHOU SPACE MUSEUM</p>
-          <h1>館内をめぐって、<br>元素の<em>なりたち</em>を<span class="hero__tail">読む。</span></h1>
+          <h1>館内をめぐって、<br>元素の<em>秘密</em>を<span class="hero__tail">探ろう。</span></h1>
           <p class="hero__lead">奥州宇宙遊学館をモデルにした学習ゲームです。館内の展示を見てまわり、QRコードから展示クイズに答えると元素カードが手に入ります。集めたカードで、惑星と反応のひみつを調べにいこう。</p>
           <div class="hero__actions">
             <button class="btn-pop btn-pop--coral btn-pop--lg" type="button" data-view="scan">
